@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<!-- saved from url=(0120)file:///C:/Users/Alice/Downloads/Portfolio%20SLAM%20OPPON/Nathan%20OPPON%20%E2%80%93%20Portfolio%20BTS%20SIO%20SLAM.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nathan OPPON – Portfolio BTS SIO SLAM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #39ff14;
+      --neon-dim: #1aab00;
+      --neon-glow: rgba(57,255,20,0.18);
+      --bg: #080c08;
+      --bg2: #0e130e;
+      --bg3: #131a13;
+      --border: rgba(57,255,20,0.15);
+      --text: #e8f5e8;
+      --muted: #7a9a7a;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    nav, section, footer, .cursor {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--neon);
+      text-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon-dim);
+      user-select: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(57,255,20,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(8,12,8,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--neon);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--neon); }
+
+    /* SECTIONS */
+    section {
+      position: relative; z-index: 1;
+      padding: 120px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 140px;
+      max-width: 100%;
+      padding-left: 10vw; padding-right: 10vw;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(57,255,20,0.08);
+      border: 1px solid var(--border);
+      color: var(--neon);
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 2px;
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-tag::before { content: '▶'; font-size: 0.6rem; }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-name span { color: var(--neon); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--muted);
+      margin-top: 24px;
+      max-width: 520px;
+      line-height: 1.7;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-cta {
+      margin-top: 48px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: all 0.2s;
+      cursor: none;
+    }
+    .btn-primary {
+      background: var(--neon); color: #080c08;
+      font-weight: 500;
+    }
+    .btn-primary:hover { box-shadow: 0 0 24px var(--neon), 0 0 48px var(--neon-dim); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--neon); color: var(--neon); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 48px; left: 10vw;
+      display: flex; align-items: center; gap: 12px;
+      color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 0.7s 0.9s forwards;
+    }
+    .hero-scroll::before {
+      content: '';
+      display: block; width: 40px; height: 1px;
+      background: var(--muted);
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 56px;
+    }
+    .section-num {
+      font-size: 0.72rem; color: var(--neon); letter-spacing: 0.15em;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--white); letter-spacing: -0.01em;
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* PROFIL */
+    .profil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 700px) { .profil-grid { grid-template-columns: 1fr; } }
+
+    .profil-photo-block {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 32px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .photo-wrapper {
+      position: relative; flex-shrink: 0;
+    }
+    .photo-wrapper img, .photo-placeholder {
+      width: 110px; height: 110px;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-placeholder {
+      background: var(--bg3);
+      border: 2px dashed var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+      color: var(--muted); font-size: 0.7rem; text-align: center;
+      padding: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .photo-placeholder:hover { border-color: var(--neon); color: var(--neon); }
+    .photo-placeholder .icon { font-size: 1.6rem; }
+    .photo-edit-btn {
+      position: absolute; bottom: -10px; right: -10px;
+      background: var(--neon); color: #080c08;
+      border: none; border-radius: 50%;
+      width: 28px; height: 28px;
+      font-size: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-weight: 700;
+      box-shadow: 0 0 12px var(--neon);
+      transition: transform 0.2s;
+    }
+    .photo-edit-btn:hover { transform: scale(1.15); }
+    #photo-input { display: none; }
+    .profil-intro h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .profil-intro .role {
+      color: var(--neon); font-size: 0.8rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .profil-intro p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(57,255,20,0.35); transform: translateY(-3px); }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.85rem;
+      color: var(--neon); letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-title::before { content: '//'; opacity: 0.5; }
+
+    /* SKILLS */
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      background: rgba(57,255,20,0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem; padding: 6px 14px; border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .skill-tag:hover { background: rgba(57,255,20,0.15); border-color: var(--neon); color: var(--neon); }
+
+    /* CV SECTION */
+    .cv-block {
+      border: 1px dashed var(--border);
+      border-radius: 4px; padding: 40px;
+      text-align: center;
+      background: var(--bg2);
+      transition: border-color 0.2s;
+    }
+    .cv-block:hover { border-color: var(--neon); }
+    .cv-block p { color: var(--muted); margin-bottom: 20px; font-size: 0.85rem; }
+    .cv-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    #cv-input { display: none; }
+
+    /* PROJETS */
+    .projet-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .projet-card:hover { border-color: rgba(57,255,20,0.35); }
+    .projet-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .projet-num {
+      font-size: 0.72rem; color: var(--neon);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .projet-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1.2rem; color: var(--white);
+    }
+    .projet-placeholder {
+      color: var(--muted); font-size: 0.85rem; line-height: 1.7;
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+    }
+    .badge {
+      background: rgba(57,255,20,0.08);
+      border: 1px solid var(--border);
+      color: var(--neon);
+      font-size: 0.7rem; padding: 4px 10px; border-radius: 2px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* STAGES */
+    .stage-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 32px;
+      margin-bottom: 20px;
+    }
+    .stage-card .projet-placeholder { margin-top: 12px; }
+
+    /* VEILLE */
+    .pearltrees-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden;
+    }
+    .pearltrees-block iframe {
+      width: 100%; border: none; display: block;
+    }
+    .pearltrees-meta {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pearltrees-meta span { color: var(--muted); font-size: 0.8rem; }
+    .pearltrees-meta a { color: var(--neon); font-size: 0.8rem; text-decoration: none; }
+    .pearltrees-meta a:hover { text-decoration: underline; }
+
+    .veille-info {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
+    }
+    @media (max-width: 700px) { .veille-info { grid-template-columns: 1fr; } }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 24px;
+      display: flex; align-items: center; gap: 16px;
+      text-decoration: none; color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-item:hover { border-color: var(--neon); transform: translateY(-2px); color: var(--neon); }
+    .contact-icon { font-size: 1.4rem; }
+    .contact-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .contact-value { font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 0.75rem;
+    }
+    footer span { color: var(--neon); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px;
+      background: var(--bg2); border: 1px solid var(--neon);
+      color: var(--neon); padding: 14px 22px;
+      border-radius: 4px; font-size: 0.82rem;
+      z-index: 9999;
+      opacity: 0; transform: translateY(16px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* EDIT OVERLAY */
+    .editable-zone {
+      position: relative;
+    }
+    .editable-zone .edit-overlay {
+      position: absolute; inset: 0;
+      border: 2px dashed transparent;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      transition: all 0.2s;
+      pointer-events: none;
+    }
+    .editable-zone:hover .edit-overlay {
+      border-color: rgba(57,255,20,0.4);
+      background: rgba(57,255,20,0.03);
+    }
+
+    /* BTS SIO SECTION */
+    .bts-intro {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 36px;
+      margin-bottom: 28px;
+      position: relative; overflow: hidden;
+    }
+    .bts-intro::before {
+      content: 'BTS SIO';
+      position: absolute; right: -10px; top: -10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 5rem;
+      color: rgba(57,255,20,0.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .bts-intro p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
+    .bts-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 700px) { .bts-stats { grid-template-columns: 1fr; } }
+    .bts-stat {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 24px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .bts-stat:hover { border-color: var(--neon); transform: translateY(-3px); }
+    .bts-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 2.2rem;
+      color: var(--neon); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .bts-stat-label { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+    .bts-repartition {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 700px) { .bts-repartition { grid-template-columns: 1fr; } }
+    .bts-rep-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 24px;
+    }
+    .bts-rep-pct {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.6rem;
+      color: var(--neon); margin-bottom: 8px;
+    }
+    .bts-rep-title { color: var(--white); font-size: 0.82rem; font-weight: 500; margin-bottom: 8px; }
+    .bts-rep-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
+    .bts-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    @media (max-width: 700px) { .bts-options { grid-template-columns: 1fr; } }
+    .bts-option-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .bts-option-card:hover { border-color: rgba(57,255,20,0.35); transform: translateY(-3px); }
+    .bts-option-card.active { border-color: var(--neon); }
+    .bts-option-card.active::after {
+      content: '← Mon choix';
+      position: absolute; top: 16px; right: 16px;
+      background: rgba(57,255,20,0.1);
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      padding: 4px 10px; border-radius: 2px;
+    }
+    .bts-option-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      color: var(--neon); margin-bottom: 4px;
+    }
+    .bts-option-full { color: var(--muted); font-size: 0.75rem; margin-bottom: 16px; letter-spacing: 0.05em; }
+    .bts-option-desc { color: var(--text); font-size: 0.82rem; line-height: 1.7; margin-bottom: 16px; }
+    .bts-option-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .bts-option-metiers { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
+    .bts-option-metiers strong { color: var(--text); }
+
+    /* MOBILE NAV */
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.7rem; }
+      section { padding: 80px 20px; }
+      #hero { padding-left: 20px; padding-right: 20px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px 20px; }
+    }
+
+    /* ===== REFONTE : sobriété + navigation oral ===== */
+    html { scroll-padding-top: 72px; }
+    nav { backdrop-filter: none; background: var(--bg); padding: 12px 32px; gap: 20px; }
+    .nav-links { gap: 22px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .nav-links a { padding: 6px 0; border-bottom: 1px solid transparent; white-space: nowrap; }
+    .nav-links a.active { color: var(--neon); border-bottom-color: var(--neon); }
+    .nav-tools { display: flex; gap: 8px; }
+    .tool { font: inherit; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+      background: none; border: 1px solid var(--border); padding: 7px 11px; border-radius: 2px; cursor: none; white-space: nowrap; }
+    .tool:hover, .tool[aria-pressed=true] { color: var(--neon); border-color: var(--neon); }
+    kbd { font: inherit; font-size: .62rem; border: 1px solid var(--border); padding: 1px 5px; border-radius: 2px; margin-left: 6px; color: var(--muted); }
+    a:focus-visible, button:focus-visible { outline: 1px solid var(--neon); outline-offset: 3px; }
+    .card:hover, .bts-stat:hover, .bts-option-card:hover, .contact-item:hover, .btn-outline:hover { transform: none; }
+    .btn-primary:hover { box-shadow: none; transform: none; background: #fff; }
+    .cursor { text-shadow: none; }
+    .hero-tag { background: none; border: 0; border-left: 2px solid var(--neon); border-radius: 0; padding: 2px 0 2px 12px; }
+    .section-line { background: var(--border); }
+    .reveal { transform: translateY(12px); transition-duration: .4s; }
+    .bts-stat { text-align: left; border-width: 0 0 0 2px; border-radius: 0; }
+    .bts-rep-item { background: none; border-width: 1px 0 0; border-radius: 0; padding-left: 0; padding-right: 0; }
+    .flash { outline: 1px solid var(--neon); outline-offset: 6px; }
+    .ctx { display: flex; flex-wrap: wrap; gap: 8px; margin: -28px 0 28px; }
+    .ctx a { font-size: .72rem; letter-spacing: .06em; color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--border); padding: 2px 0; }
+    .ctx a:hover { color: var(--neon); border-color: var(--neon); }
+    .ctx.in { margin: 0 0 16px; }
+    /* panneaux */
+    #ov { position: fixed; inset: 0; z-index: 500; background: rgba(8,12,8,.9); display: none; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px; }
+    #ov.on { display: flex; }
+    .panel { display: none; width: min(640px, 100%); background: var(--bg2); border: 1px solid var(--neon); max-height: 78vh; overflow: auto; }
+    .panel.on { display: block; }
+    .panel input { width: 100%; background: var(--bg); border: 0; border-bottom: 1px solid var(--border); color: var(--white); font: inherit; font-size: 1rem; padding: 18px 20px; outline: none; cursor: text; }
+    .panel h4 { font-family: 'Syne', sans-serif; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--neon); padding: 16px 20px 6px; }
+    .res { list-style: none; }
+    .res li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: .85rem; cursor: none; }
+    .res li.sel, .res li:hover { background: var(--bg3); color: var(--neon); }
+    .res small { color: var(--muted); }
+    .hint { padding: 12px 20px; color: var(--muted); font-size: .72rem; }
+    #viewer.on { display: flex; flex-direction: column; width: min(1000px, 100%); height: 84vh; max-height: none; }
+    #viewer header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: .8rem; }
+    #viewer iframe { flex: 1; border: 0; background: #fff; }
+    .oralbar { display: none; }
+    /* mode oral */
+    body.oral { cursor: auto; padding-bottom: 56px; }
+    body.oral .btn { cursor: pointer; }
+    body.oral #matrixBg, body.oral .cursor, body.oral .hero-scroll, body.oral .section-line { display: none !important; }
+    body.oral::before, body.oral .bts-intro::before { display: none; }
+    body.oral .reveal { opacity: 1; transform: none; transition: none; }
+    body.oral section { padding-top: 88px; padding-bottom: 64px; min-height: calc(100vh - 56px); }
+    body.oral .section-title { font-size: clamp(2.2rem, 4vw, 3rem); }
+    body.oral .oralbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; background: var(--bg); border-top: 1px solid var(--neon); padding: 8px 16px; gap: 10px; align-items: center; justify-content: center; }
+    .oralbar .cur { min-width: 130px; text-align: center; color: var(--white); font-size: .85rem; }
+    @media (max-width: 900px) { .tool .lbl, kbd { display: none; } nav { padding: 10px 16px; gap: 10px; } }
+    @media (max-width: 600px) { .nav-logo { display: none; } .nav-links { gap: 16px; margin-left: 0; } .hero-scroll { display: none; } }
+    @media (hover: none) { body, .btn { cursor: auto; } .cursor { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { transition: none; } }
+
+    /* ===== Stage ===== */
+    .stage-body { margin: 0 0 20px; }
+    .stage-nav { position: sticky; top: 57px; z-index: 90; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 8px; }
+    .stage-nav a { color: var(--muted); text-decoration: none; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .stage-nav a:hover, .stage-nav a.on { color: var(--neon); }
+    .sub { padding: 40px 0 8px; scroll-margin-top: 110px; border-bottom: 1px solid var(--border); }
+    .sub > h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--white); margin-bottom: 16px; }
+    .sub h4 { font-family: 'Syne', sans-serif; color: var(--neon); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 8px; }
+    .sub p, .sub li, .sub td { color: var(--text); font-size: .85rem; line-height: 1.75; }
+    .sub p { margin-bottom: 12px; color: var(--muted); }
+    .sub p b, .sub li b { color: var(--white); font-weight: 500; }
+    .sub ul { padding-left: 18px; } .sub small { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .sub2 { padding-top: 16px; scroll-margin-top: 110px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 0; } }
+    .warn { border-left: 2px solid var(--border); padding-left: 12px; font-size: .78rem !important; }
+    .tbc { font-size: .66rem; color: #e8c84a; border: 1px dashed #e8c84a; padding: 0 6px; border-radius: 2px; letter-spacing: .04em; }
+    .st { display: inline-block; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; margin: 0 6px 4px 0; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+    .st.r { color: var(--neon); border-color: var(--neon); } .st.b { color: var(--text); } .st.o { color: #7fb7ff; border-color: #7fb7ff; } .st.t { color: #c9a7ff; border-color: #c9a7ff; }
+    .legend { margin-top: 16px; font-size: .72rem; color: var(--muted); }
+    .notion { border-left: 2px solid #c9a7ff; background: var(--bg2); padding: 14px 18px; margin: 16px 0; font-size: .82rem; }
+    .notion > b { font-family: 'Syne', sans-serif; color: var(--white); margin-right: 8px; } .notion p { margin: 8px 0 0; }
+    .fiche { border-top: 1px solid var(--border); margin: 28px 0 8px; padding-top: 18px; scroll-margin-top: 110px; }
+    .fiche > header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 10px; }
+    .fiche h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--neon); }
+    .fiche dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 20px; } @media (max-width: 700px) { .fiche dl { grid-template-columns: 1fr; } }
+    .fiche dt { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding-top: 3px; }
+    .fiche dd { margin: 0 0 8px; font-size: .85rem; line-height: 1.7; } .fiche dd ol { padding-left: 18px; } .fiche dd p { margin: 6px 0 0; }
+    .fiche .ill { font-size: .75rem; margin-top: 8px; }
+    .comp { list-style: none; padding: 0 !important; } .comp li { margin-bottom: 4px; }
+    .lv { font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--border); padding: 0 6px; color: var(--muted); } .lv.r { color: var(--neon); border-color: var(--neon); } .lv.o { color: #7fb7ff; border-color: #7fb7ff; }
+    .scroll { overflow-x: auto; } .tools { border-collapse: collapse; width: 100%; min-width: 640px; }
+    .tools th { text-align: left; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--neon); font-weight: 500; padding: 8px 12px; border-bottom: 1px solid var(--neon); }
+    .tools td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    code { color: var(--neon); background: var(--bg2); padding: 1px 6px; border-radius: 2px; font-size: .78rem; }
+    .gal { margin: 24px 0 8px; padding-top: 12px; scroll-margin-top: 110px; } .gal .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: start; }
+    .gal figure { margin: 0; } .gal figure img { width: 100%; height: 190px; object-fit: cover; display: block; border: 1px solid var(--border); cursor: zoom-in; }
+    .gal figure:hover img { border-color: var(--neon); } .gal figcaption { font-size: .72rem; color: var(--muted); line-height: 1.55; padding-top: 6px; }
+    .gal figure.vid { grid-column: span 2; } @media (max-width: 560px) { .gal figure.vid { grid-column: span 1; } }
+    .gal video { width: 100%; max-height: 340px; background: #000; border: 1px solid var(--border); display: block; }
+    .term { background: #000; border: 1px solid var(--border); padding: 14px; font-size: .74rem; line-height: 1.6; color: #cfd; min-height: 190px; } .dim { color: var(--muted); }
+    .schema { margin: 16px 0; } .lan { width: 100%; max-width: 640px; display: block; } .schema figcaption { font-size: .72rem; color: var(--muted); }
+    .wk-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; } .tool.on { color: var(--neon); border-color: var(--neon); }
+    .wk { display: none; } .wk.on { display: block; } .wk li { margin-bottom: 8px; list-style: none; } .wk ul { padding: 0 !important; } .wk a, .ill a { color: var(--neon); text-decoration: none; font-size: .75rem; } .wk a:hover { text-decoration: underline; }
+    #pLb.on { display: flex; flex-direction: column; width: min(1000px, 100%); max-height: 88vh; }
+    #pLb header { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: .75rem; color: var(--muted); gap: 8px; }
+    #pLb header div { display: flex; gap: 6px; }
+    .lbimg { flex: 1; min-height: 0; display: flex; justify-content: center; background: #000; } .lbimg img { max-width: 100%; max-height: 56vh; object-fit: contain; }
+    .lbtxt { padding: 12px 20px 16px; overflow: auto; } .lbtxt h4 { margin: 0 0 6px; } .lbtxt p { font-size: .8rem; color: var(--muted); margin-bottom: 6px; } .lbtxt a { color: var(--neon); }
+    body.oral .gal figure img { height: 220px; }
+      body.oral .tbc { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor">&gt;_</div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Photo mise à jour !</div>
+
+  <!-- INPUT HIDDEN -->
+  <input type="file" id="photo-input" accept="image/*">
+  <input type="file" id="cv-input" accept=".pdf,.doc,.docx">
+
+  <!-- NAV -->
+  <nav aria-label="Navigation principale">
+    <a href="#hero" class="nav-logo" title="Accueil (H)">NO.</a>
+    <ul class="nav-links">
+      <li><a href="#hero">Accueil</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#btssio">BTS SIO</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#stages">Stages</a></li>
+      <li><a href="#veille">Veille</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="tool" id="bSearch" title="Rechercher (Ctrl+K ou /)">⌕<span class="lbl"> Rechercher</span><kbd>Ctrl K</kbd></button>
+      <button class="tool" id="bQuick" title="Accès rapide (Q)">☰<span class="lbl"> Accès rapide</span><kbd>Q</kbd></button>
+      <button class="tool" id="bOral" aria-pressed="false" title="Mode présentation orale (O)">▣<span class="lbl"> Mode oral</span><kbd>O</kbd></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">Portfolio BTS SIO SLAM · 2025–2026</div>
+    <h1 class="hero-name">Nathan<br><span>OPPON</span></h1>
+    <p class="hero-subtitle">
+      Étudiant en BTS SIO option SLAM au lycée Jean Vilar de Plaisir.<br>
+      Développement d'applications · Bases de données · Veille technologique
+    </p>
+    <div class="hero-cta">
+      <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+    <div class="hero-scroll">Scroll pour découvrir</div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profil">
+    <div class="section-header reveal visible">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Profil</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="profil-grid">
+      <!-- PHOTO + INTRO -->
+      <div class="profil-photo-block reveal visible" style="transition-delay:0.1s">
+        <div class="photo-wrapper">
+          <div class="photo-placeholder" id="photoPlaceholder" onclick="document.getElementById(&#39;photo-input&#39;).click()" style="display: none;">
+            <span class="icon">📷</span>
+            <span>Ajouter<br>photo</span>
+          </div>
+          <img id="photoPreview" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAGQAZADASIAAhEBAxEB/8QAHQAAAgEFAQEAAAAAAAAAAAAAAAEEAgMGBwgFCf/EAFwQAAEDAgMEBAcKCQcKAwkBAAEAAgMEBQYHERIhMUEIUWFxExQiMlJzgRVCYnKRkpPBwtEjM1N1gqGxsrMXJDdDRIO0FhglJyg0OGN0ojVGVjZFVFVkZWbh8PH/xAAcAQABBQEBAQAAAAAAAAAAAAAAAQMEBQYCBwj/xABAEQACAQIDBQQIBAQFBAMAAAAAAQIDBAUREiExMkFRBmFxoRMigZGxwdHwFCMz4QdSssIVNnKC8SQmNUJEkqL/2gAMAwEAAhEDEQA/APn+hCEACEIQAIQhAAhNrXPdoxpceoDVX20NW7hA4fG8n9qRtLeI2lvI6FN9yq30Yvp2fel7lVvoxfTM+9Jqj1E1R6kNCm+5Vb6MX0zPvS9y6z0YvpmfejVHqGqPUhoUz3MrPRi+mZ96Pcus9CL6Zn3o1R6hrj1IaFL9zKz0I/pWfej3MrPQj+lZ96Nceoao9SIhTPcys9CP6Vn3pe5lZ6Ef0rPvRrj1DXHqREKZ7l1noR/TM+9L3MrPQj+lZ96Nceoa49SIhSzbawe8j+lZ96XudV+gz6Vv3o1x6hqj1IqFK9zqv0GfSt+9HudV+gz6Rv3o1x6hrj1IqFK9zqv0GfSN+9HufV+gz6Rv3o1x6hqj1IqFK9z6r0GfSN+9L3PqvQb9I370a49Q1x6kZCle59X6DfpG/ekbfVD3jPpG/ejXHqGuPUjIUr3Pq/QZ9I370e59X6DPpG/ejVHqGqPUioUr3Oq/QZ9I370vc+q9Bn0jfvRqj1DXHqRkKV7n1XoM+kb96Pc6rPvGfSN+9GuPUNUepFQpXudVj3jPpG/ej3Pq/QZ9I370a49Q1x6kVCle59V6DPpG/ej3Pq/QZ9I370ao9Q1R6kVCle51X6DPpG/en7m1foR/Ss+9GqPUNUepEQr7qKqaNfAOPxd/7FZc1zHaOaWnqI0Spp7hU09wkIQlFBCEIAEIQgAQhCABCFKpKQTAzTOLIWnQkcXHqH/9uSNpLNiNpLNlqCnlqHERt3Di47g3vKmsp6SEeUDUP6zqGj2cSq3ybTBGxojib5rG8B957VbTLm2MSm5FwzSbOy07DfRYNkfqVHEo0QuBsaOaEIAEIQgAQhCABCEckACeqSEAPlyS0TRqgBaI0T1SQAk0I5oAOSEc0IAEIQgA5IQhAAhCEACEIQAI0QhAAhCXFAAhCEALVNBCECgN3BV+GkLdlx22+i8bQ/WqEIAUlNTTb2DwD/lb94UKaCWB+zI3TXgRvB7ipuqrDwYzG9ofGeLT+0dRXam0dxm0eWhSKml8DpIx23E7g7mD1HtUdPJprND6aazQIQhKKCEIQBepoPGJ9knZYBtPd1BTpHhxDWN2I2jRreoKmNngaNsenlP0e/6h9ftS5JiTzZHnLNgmNUIXJxmNBQhIIJCeiEACOaEIAEI1QgAR3IQgARzQhAAhCaAEhNCBMxI0TATDdSjMMynRGirLUbKTMTMoT0T2epIghGYZiQmhKLmJCaSBRJoQgAKEJIAE0k0AJHNHYgdqABHNNJAAUIQUAIoTSSo6Ko3tBLXt2mO3Ob1j71BqITBMW66tO9rusKXzTlZ4ejc3Ty49Xt7uY+v2LqL0s6hLSzzkIQnyQCu00Ylq44zwJ393NWlKoB+Gkd6MZPy7vrXMnkmcyeSbJL37crnn3x106kktE0wRhoQhIIHNCEIAEICEAMJFCEAJCaO1AAjkhNACQnoSmGozEzKdFUAVVs71UGE8ly2cuRRs68AmGq82MlXWQdi5c0jhzSIwYTyVxsZJUptO4ncCp9FaautqWU9PBJJI86NYxpJcewBMzrJLNsZnXUVm2eT4FHgdy3dh3o2ZkXqkbX3C2wYetumprb3MKVoHWGnyz7Gr0rj0X8YGndNhO7WDFcbRq8WqsHhW/wB2/ZJ9mqrp4zaxlolUWfiRnewT0t7Tn0xHqVss05LLr/g3EGG7g6ivdnrbfUN4x1ULo3fIQvBfSvb5zSFPp3EZrNMfhcRluZ5pbvSLVLfDv0AVp0RAT6mh9VEyPpokrpYQqdldpjikW0KohJdHWYkk0IFEhCEAHJCNUIAEIQgB7kI5IQAkJ6JIApVcbyyUO6jwVCOa6OiHUReBqpIuTXaDu5K2pVeP5wx3pRg/V9Sip6LzSZIi80mCmUB3z+r+0FDUug86b1f2gkqcIlThZfQhCYIw0tUI5oAE0IQAIRzQgBJo03IAQAaIVWmqqDUmYjZSAnsq41h14K62ElcOQ25pFgMKrbGSpbKcnkpkFBJI4Naw6pqVZLeMTrqJ5zYSeSkMpieAW08IZFZgYthbVUVhlp6Di6vriKanaOvbfoD7NVsCjysykwdq7GuNJsQVjONvw6zSPXqdO/cfYAqi5xq3pPTqzfRbX5ECtiEIb2c9U1pqaiVkUML3vedGtaNST1ALauGejpmHe6NtxrbbDYLad5rb3MKRgHWGu8o+xq2D/K7asMU5pst8G2jDYHkis8H4zVuHbK/Uj2LAL7ja/Yhq3VN3ulVWyk67U8hdp3a8PYqupid3W2UoaV1e1+5fUramIzk8oL5ffkZjS5eZKYOaH4jxLcMX1reNLaGeLUwPUZXaucO1ui9D+WKHDVK6jy8wtZMLwkaeHpoBLUkdsz9XFagfUzyu11JQynqJD5pPsUSVtKptuKjl5L3LYQ51Kkts5ZeH3n5mSXnHd+vNS6e53WqrJHby+eUvP6+Cg0uJq6lmbLT1MsUjTqHxuLXDuIU6wZbYxxQ7/QVgr65vN8UR2B3uPkj2lehfcnMwsOQeMXTC9fHBpqZo2eGjHe5moHyoULWP5ewaVCk1qyzXX9zI7XnliVlvbbL4aLEVu4GkvNO2pbp2F28fKlUUGRWOHHxy1XPBdc/+utzvGqTXrMbvKA7GkLU8lFUwvLXMcCOsJNmmjPMJI2UYetbycfB7Pdu8hyDlHbTn8/v2GcXjo03+ekkr8CXi04vo2jXS3Ths7R8KF2h17AStPXnCl5sdc+iu1sqqKoYdHQ1MTo3D2EarO7df6+3VLKikqpoJmnVskTy1w9oWyKDOu81lCy14woLZiq3AaGC707ZXNHwZPOae3VSqeIXtDjSmvc/p8CXTxCpDjX39+JzDJSubxaVHdDoOC6jq8KZFY5BdQVlywNcXcI5x45RE9/ntHeVheJejnju2UT7nZIKTE9rA2hWWOYVI07WDyx8is7fHKFRqM3pfR7P+fYWlDEIT3P7+JooxlUFnWF71bZ6ukmdFUQPjkadHMe0gg9RHJee+nLeIVzCspbmT4V4yWxnnlvUqdD1KU6E8grboyn1MfU0WNyCFcLFSWrpM7Ui2hVaFGiU6EmkUIAfJCWqEAPVJCEALkkqkkuYqLNd50Pq/rKiKVXefF6v6yoqehwkinwoFLofOm9X9YURS6HzpvV/aCKnCFThZfRokmmCOw5oQjkgQaEFIFADQhVhqGxGINVYYrkcWqlxUxdwCalUSGZVEiIyIk8FIZTnqXs22w3C5VsdJQ0c1RPIdGRRML3OPUAN5W47F0dL/AB0cdyx1crdg+gdvDrnJ+HePgwN8onsOirbvE6Nus6kkiDWvYw5mjIqN7yA1pKzDCeWOMcZ1Yp8OYfrrgddHPij/AAbPjPOjW+0rcsMuSuBQW2bDtVjC4s4Vt6d4KmB62wN4jscV5eJM5MYX6kFB7o+IW5o2WW+3MFNAwdWyzTUd+qp6mMVquy3h7Xs8t/wKuriblsgs/v76lyiyJwvhZoqMy8e0FHK3zrVZtKyp+K5w8hh+VetHj/AOChpl1gKijqW7hdL3pWVHxmtPkMPcFqaasnncSXEqiOnqJnaaFQp0atbbcVG+5bF9feyFUq1J7ZSy++v0yMtxNmbizFcxdfL5V1g13RufoxvcwaAfIsTkqp5ncSVl+F8rcYYsl1sliq6pmuhmDNmJve86NHtK3VhjotvaxkuLL7FT673U1A3wr+4vOjR7NpRq17ZWMfWaQ3CKlthHPv8A3ZzNHSzzP3NJWb4XykxtitrJbRYKuWA8ah7fBxD9N2jf1rsTDmV2AcKtY614bppZ2f2qvHjMmvWNobI9jQsqqauOCmdUVlQyGCMamSZ4axg7zuAWdu+18OG3jm/d+4+reT4n7vr+xzzhrotxxhk+KsQxs5uprczwju4yO0A9gctsWDKjL3DYY6gw1T1MzeE9w/nL9evR3kj2NWLYv6SeU2EduI3/AN2apuv83tLfD7+oyahg+VaExf008R1Rkgwbh6htMR3NqKw+Mzd+m5g9ocmaNpj2KvOMXGL58K89vuJdKxz4Y+/7+B2w55FOGudsxMG5o3NYOwcAFRDMHME1LOHNPB8T9R8oXy1xTm9mDjKVzsQ4rudZGf6gylkQ7o26N/UvNw9j/FmF6oVGH8Q3K2ya6/zWocwHvAOh9oVkv4dXUoa511r8G/PPPyJ/4Cpvb2n0/v2CMH4na73dw3b6uR3GcR+Cl+ezQn26rVeIejFha4B8uHrzV2yQ8Iaxonj+e3Rw+QrQGEumNmJaCyHEVPbsQU43F00fgJtPjs3fK0re2EeltlhiEsgvRrsOVDtx8aZ4WHX1jNT8rQq+rhOP4XtSc4rp63lxEStYvfKP347zVOKOj5j7DzXzx2v3TpW7/GLc7w406y0eUPaAtYVNtrKSRzJYnsc06EOGhC+iNmvtlxBQNr8P3iiuVOd4mo52yAe1p3KPfsK4axPEY8Q2KhuJI08LLHsyjukbo79aLbtZKD0XMMn98iDK2a4X7/r+zPncJJ4uZXtWPF96w/Wtq7Tc6qinbwkgkLD7dOPtXTWJujJhy4OfNhm8TW554U9c3wsfcHtG0Pa0960pivIvHmGWyT1NlkqqRv8AaqE+Hj06yW72/pALRW+J2V6tKkn3fsR502ts4+37+Z6TM3qLE8QpcyMIWjE8RGyat0fi9Y0dYmZoflUCsymyrxmTJgbGjrFWv4WzETdGE9TZ2bvlC1vNSVFM8tLCCOSI6maDmVLhQlS9a2m4929e76ZHUK1SO2Es/vrvDGOSePcGB093sFQaLi2uptJ6dw6xIzUD26Fa8moHx67TCFvXCmaGLcKSf6IvNTDCfOp3O24nDqLDqFlE2JsqcdAsxvghlqrpON2w6RC7X0nQnyHdvNTKeL3FF5V4ZrrH6fTMnUsTlHZUWX398jlZ8GnJWXRHjouj7r0dHXeB9dlpim24pg02vE9oU1YwdsTzofYfYtN3/CF7w7c5LfebXV0NUw6OhqYnRuHsIVza4rQuP05bfP3FpRvoTWaZh7mEclSWr0pKZzddWqJJHorONRMnQqpkZLRXHNVHFOpj6ZTpuRoqkiuhRIT5JJABCEc0AR67z4vV/WVFUqu8+L1f1lRU/T4USafCgUuh4zer+0FEUuh4zer+0EVOEKnCy+OCEITBGAphJHJAD01QBohHFAFQ3lXo2anVWWjeptO0FwTc3khqpLJGZYBy4xRmBeXW7DVrfVviZ4SaQuDI4W66bT3uIDR3lbmocpss8EsEuPsWuvVwZvNpw/vYD1PqHDT5o9qtZOPNJ0ecwponljny25hLTodDJJqO5YNX1cssxDnknrWMvLu4uLidGMtMY9N72ZmWvLyo6no47jZ1RnA2yUMlty7w7bcJUzhsmakZ4SqkHwpnauPsWs7nf7ndKx9RX1tRVTvOplmkL3H2lWKW3VldO2OCJ8j3HRrWjUk9gW28J9HXG9+jjqbjSx2WldvEtwJY4jsjALz8gHaoUvwtonUqPb1b2+9kDLU8tsn8PoaZAnmdpoSvdsGCsQYkrRSWa01ddMfeQRF+nfpw9q63wt0fMB2AMmujJ77VN3/h/wAFDr8Rp1Ptd7FtGkpaWgom0NupKejpm+bBSxCNg/RaAFR3na2jTWVBan7kSY0Kj4nl5v6fE5gwp0X73U7E+KblS2mI7zDH/OJ+7Rp2R7Xexbpw3k3l5hkMfT2RtxqW7/GLkRNv7GaBg+Q96MY5x5bYED48Q4po2VTP7FSu8PPr1FjNdn9LRc7406asx8JTYEw0yBu8Nrbq7bf3iJp0Htce5V9KOOYx+jBqL57l73v9hLo2Oe1Rz7395HYj5GxUnlvZDBEOBIYyMfsAWqsZdIrKjBnhIqjETLrWM1HitpAqHa9ReDsD2uXA2Ms3Mf46mc7EuJ6+siJ1FNt+Dhb3Rt0b+pYRJO9x3uK0Vh/DvN676rm+kfq9vki0p4e3tmzq3GnTSxHW7dNgqw0lniO4VNYfGZu8DcxvyOXP2K8ysZ40qTNiXElwuR11Ec0p8G34rBo0ewLDi4nmjetxh/Z+wsP0KST67373tJ9O0pw3IvPqHuO9xVsuJQGkqRFTPkI0aVbNqI83GKI2h6kAELPsL5R48xjF4TDmFrncIuc0UB8GO958kfKp2IMjMzcM0Lq274Mu0FMwaunbD4SNve5moHtUV4hbqfo3NZ9M9oz+Kp9TWhcQqmzObwJUiailhdo9hCiuYQpScZbh2MoyWw9myYovmHri2vst1rLfUt3ialmdE75Wlb1wZ0wMxrEWQYgFHiOlGgPjTfBTadkjOP6QK5u3oDj1qvvsGs75ZXFNS9m337xudrCe9H0YwZ0rsrcTiOnu1RU4brHbtmubtQ69krN3zg1bqtt1obpRMuNmuVPWU797KikmEjT3OadF8gmTPbwJCyLDOOsUYRuIrcOX6vtkwO91LM5gd8YDc7uIWHxD+HdGXrWVRxfR7V7968yDUw/LbBn0/wAR5fYLxWHPvuHaSad3GqgHgJu/abxPxgVpvE/RfhmMk+E74x3NtJcRsO7hI3yT7Q1anwT0zcW23wdLjO00l9pxuNRDpTVHfuGw75o710ZgvpFZVY2dHBT4gZaa5+7xS6gQEnqD9dg/O17Fma9ljuEbZRcormvWX1XtKyvY7c5R29V9/E5exTlfi7CUxbebJVUzPeylu1G/4rxq0+wrEzDPA7QghfSIObJTFoLJYJW72nR7JAescCFr3E+SuAMTl83uWbRVu/r7doxpPWYj5J9mypFp2spy9W4jk/eiBO2nHhefj9f+Diuiu1XQztlgmkikadWvY4tIPYRwWyrXnBdKu3MtGM6CgxXaxu8Xu0QkewfAl85p7dV7+KujVii3bc+HpYL3TjeGweRMB2xu4/oly0/cLJcrRWvpK6knppozo6OVha5p7QeCvI1LW8WuDWfVfUhyTpvnF/fsZn9dlrlDj5rn4Svk2ELk/f4jdiZqVx6mzDymj42q01mNlJizLuoidfbe0UlQSKaup5BLBPpx2Ht3cxuOh7Fk1FUyRShu0Qs6zJnfV9ES3F7y4R4jLWg79B4sTuUyzvbm3uIUpS1Rk8tu9bOpNsr6rGsqctz5/fyyOV5G6FWHDQqbUN8oqG5bqDzRrqbzRQhHJGicHhIQUIAEIQgCPXefF6v6yoqlV3nxer+sqKn4cJJp8KBS6DjP6v7QURS6HjN6v7QRU4QqcLL6EITBGDmmkjVAAmkmEAVt61Oph5QUFoU+l84JmruI9bcdE5Wu06NmYO7hUW3+JIsDP4Ss0PWs7yw/4aswv+otv8SRYEz/AH4d6xn/AMis+/8AtRkrj9V+HzZ2zkRZ7XbsnbVc6W300dwqXTGWsEY8K7SQtA2+IAAG4LNMQYpw5hW3G4YlvtDbIN5D6qUNL/iji49gBWL5K/0EWLvn/jOXNPTXlLcwMOAEg+5buHrnLz2lh/8Ai2Mu0qTaW3v3LPYS7On6RQh3L4GfY26ZeELS2SlwXZqm91A1AqqvWngB6wPPd8jVzdjfpG5oY2MkFZiGWgon6jxK2fzePTqJadp36RK1E+Qk7yrZcvWcN7J4dY5OFPVLrLa/ovYkaGlY04ciRLVSSuLnOJJOpPWrJeTzVGu/RC0qikTFBIZJRvSTASnTGArrIyTw3ojYXFbDywyxvuY+MYLJZ4OPlz1EgIjp4wd73nkB8pOgG8qNc3MKEHUqPJIjVqyprNnlYLwHiDG2I4LLh+2zV1ZMd0cY4Dm5xO5rRzJ0AXbOWHRhwfg2nhuOK46fEV40DjE8a0dOeoNP409rvJ+DzWxsvcu8M5aYWFmw7T6yPANXXyNHhqtw5uPJo5MG4dp1Ky0FeL9ou21e7k6Nk9MOvN/ReZnri8lUewGtaynZBGxrIoxssjYA1rB1ADcB3IaXMdtMcWnrB0RqEajVYJybepvaQ283maszIyAwJmHTTVIoo7HeXgltwoogGvd/zYxoHd40d2nguHszMpMU5a391vv1CRG/V1PVxeVDUNHvmO59oOhHMBfTTVeRifDdixhheow9iSgZW0E43tO50buT2O968cj7DqNQtp2f7Y3GHyVO4bnT819fAlW93Kk9rPk6+MtO8KyRotz515K3fK/Egadqss1UXOorg1ugkA4scPeyDdqPaNxWnZGFp0IXt1le0rulGtSecWaOhXVRZoso1KCNFSVMJO8uB5HNXWVD2HcSoyevakcUzlwTNj4JznzDwG9gw5iasgpmnU0crvCwO/u3agezQrpXA3TRt9S2Okx9h51O86B1fajtN73ROOo9jj3LiXaVxjyDuKoMT7M4fiGbrU1q6rY/et/tzIlWzhPkfWHC2PcG43o/D4WxFRXHdtOijfsysHwo3aOHtCsZlWm23jK6/PudDT1UtNQSywTSxh0kTmjUFr+I7tdFxT0RpdekZQhx1Jo6nT6MruLGx/1W4m/Nc/7q8ixHC1g+LU7alNtPJ+95ZbN+4oLyn6NSj3M4NeNiuLRwBWcY1JPQ9pNf/Ux/wxWCVLtLi7vWc4wGvQ9pCf8A1Mf8MVtsvz6D7/kyotV+dBnNNQPKKguU+o4lQnDit7T3G2pPYW0tUzxSTw+hFCEIFBHNCEAWK7z4vV/WVEUqu8+L4n1lRU/T4USafCgUug4z+r+0FEUug4z+r+0EVOEKnCy+hCEwRg5oQmgBKrkkmgRlbVOpvOCgtU6m84JipuGKu46HyxcR0aMwerxm2/vyLAGHWuHes+yzGvRnzC6vGbb+/ItfxnSuHesel+fW8f7UZS4X5j8PmzunJfdkPYP7/wDjOXMfTaP+sXDn5qd/GeumcmTrkTYNP+f/ABnLmTpsk/yh4c/Nbv4z1jezr/7l/wDt/STMLf5kF3L4I5UdxVKZSXtyNYgQhAQKMBXWN1KoaNVLpoi+VoAXE5ZIbnLJZmQYQwrdcVYnorHZ6R9VWVcrYoom++cf2DmTyAX0fyzy7tGWWBIcP24RzVb9JLhWtGhqZdOXwG6kNHeeJK1F0Vss22DCj8wLpT6V1xY6G3B43xQa6PkHa8gtB9EO9JdFh29eJ9ue0Mrms7Gi/Vjxd76ez4mUvrt1J6UVg6J6lW9VUCvPEQVIq1RqlruQlzDUPVIlIlLVJmI5HkYowzZcZYSrMNYgpvD0FUN+g8uJ482Rh5Obru694O4lfOLNbLi65c49rMP3JgdsHwkFQweRURHzZG9hHLkQRyX0zPBarz7y1izGyvnfSQB98tLH1FEWjypWaayQ9uoG034Q098Vt+xnaGVhcK2qv8ub9z/cm2V26U0uR83Xt0KtkL0K2mdBUOY5umhUFwXu8JJrNGspzUlmihCDxSTo6Mdiqad6p1VTeKRiM6E6IZ/2jaH/AKKq/hldy43J/ksxP+a5/wB1cLdEU/7SFB/0dV/CK7nxsdcrMT/muf8AdXi3bD/z9Hwj/UzM4nslLwZwVUf+IOPwlnmLXE9Dum4f+0x/wxWA1Tv9IO+Ms7xWf9jqmJ4/5Tn/AApWja/OoePyZSWq/Ngc3VPnFQnKdUecVBct1T3Gzpbi2SkmUBPokIpST5IQKHJCEIAsVw0fD6v6yoil1/nw+r+sqIn6fCiTT4UCl0HnTer+0FEUug3On9X9oIqcIVOFl/RCEJgjDQkmgATQgcUCMrCnUvnhQQFNptzgmKm4Yq7jonLP/hjzC6vGrb+/Itdt3Vo71sLLM/7MeYAA/tdt/fkWvW6eOjvWQj+vW8f7UZWv+o/D5s7myYP+obD/APf/AMZy5l6bB/1h4c/NR/jPXTGS/wDQJh/+/wD4z1zN02P6Q8Ofmp38Z6xfZ3/Mz/3f0kvDP1YeC+COVSqVUVSvb0a1AqgkqgEMRlyMalbIyhwNPjzM61Yej2mxzy6zygfioW+VI/2NB9ui17Tx7UgAXbfRLwS21YKuONquDSouD/EaRzhvETCHSuHe7Zb+g5ZztLiiw6xqV+eWzxe4qcSuPRU2dFwQ01LSQ0dFA2Clp42wwQt4RxtAa1o7gAFeBVsHrTBXzfKcpycpPNsx+tt5suhMcdAtfZlZxYNytt2t8qzU3ORu1BaqYgzSdRdyY34R9gK45zB6TeYmMJpaehuLrBbHahtJbXFjiPhy+e49xA7Fp8E7J3+KpTprTD+Z/Lm/h3lja2NWvtSyR3pdcTYcsR0veILXbT1VdXHEfkcQo1uxvgy8SiO1YtsdbIeDIK6J7j7A7VfK2or6mqndNUSvkkcdXPe7aJPaSrbamRrw7XeOC2sf4Y09G24er/Ts92fzLRYJs2yPrkdeY0S1XzXwPntmPgaeJtqxFUTUbDvoK0meBw6tlx8nvaQV2FlT0jMI5juhtFw2LHiB+5tLK/WGod/ynnn8F2/q1WRxrsVf4ZF1V+ZBc1vXivpmV1zh1Wjt3o3Khr3RyB7Do5p1B6kjqDoRoqHHcsinltKxyyOD+k7l4zCGas1xoIBFa7u01tM1g0bGSdJIx8V+ug6i1aAkboV9F+kNgtmMckq2aKLbrrMTcICBqTHppM35ujv7tfPGriMczmkcCvoPsfi3+IWEJSfrR2PxX13mrwm59LTyIJCWuiqcFQtgi7QKocVSqwhgzf8A0RD/ALSFB/0VV/CK7mxt/RZif81T/urhnojf8SFB/wBFVfwiu5cbH/VXijX/AOVVH7q8W7Y/5go+Ef6mZbFONruOCag63Bx7VnuLBr0OqYnlic/4UrAZz/pB3es9xW4/5ndKNP8AzOf8KVpZfq0PH5MqLZfmQOb6jzioTlNqOJUJy3FPcbKluLaWqaWifQ+hIQeOiPYgUEIQgCxXefD6v6yoilV3nxer+sqKn4cJJp8KBS6HjN6v7QURTKDjP6v7QRU4QqcLLyapHFNMEdgmkmgQfJCSYQIy41TaceUFCYptPveExU3DFXcdC5Z6joyZg7/7Xbd36ci183/fR3rYWWen+bHmAdP7Xbf35Fr1p/n/ALVkF+vW8f7UZWv+q/D5s7jyY/oHw/8A3/8AGcuZ+mv/AEg4c/NZ/jPXTGTW/IfD+7lP/GeuZ+mt/SFhv81u/jPWK7OP/ud/7v6SThf6sPBfBHKpVKqckF7gjXoYVbRvVAG9Xo26kLmTOZM93DNoqrxiCjttFEZaiplZDEwcXPcQAPlIX04w5YabCuD7XhmkcHQ22mbTbQ4PcN73/pPLne1cfdE3Bvutmg/E1TDtUtkh8YaSN3h3eTEO8Haf+gu0tdF4t/EbE/SVoWcXsW1+PL5mMxq51TUEXA7RaPz1z/pMuqSTDuGpIarE8jPLedHMoARuLhzk5hvLieQPq565w0+WGDvFrc+OTEdwYRRxnQinZwM7h2cGjmewFfPu53KruVwmra2oknqJnmSSWRxc57idSSTxJKa7F9klftXt2vy1uX8z+i8/Df1hOHemyq1OHkXb1fLlfLvUXO61s1ZWVDzJLPM8ue9x5kleUSmdVSvbKcIwioxWSRr4QUVkg1RqkhODhUCpNNVSQSh7HlpB1BB0UUKoLmUU9jOJRT2M7K6P/SOdXOpcE5gV21K7SKgu8zt5PARTE/IHnuPWupnbjoV8loJnRvDmlds9GzO44noYsBYoq9q608elvqpXb6mNo/FuPN7QNx5gdY3+PdteyCoqWIWUdm+UV8V817eplsWw7RnVprxOjD4NwLJo2yxOBZJG7g9pGjmnsIJHtXzbzhwXJgfNa84eOroqecmB5Hnwu8qN3ta5q+kRK5i6X2DvGbRZscU0Wrma22rcB1avicfZ4Rv6IVX/AA/xP8Peu2k9k/iv2IOD3Ho62l8/v78DjN43q2VIlaWuIKsFe6xZt4vMSY4qlVhdM7Zvzok/8R9v3/2Kq/hFdy41P+q3FH5qn/dXDnRHH+0dQ7v7FVfwyu4sa/0WYo/NU/7q8U7Zf5ho+Ef6mZXFf1X4HBcx1uDvjLPsU7+h5Tan/wAzH/ClYBUaC4OHwlsDFIH+Z1TaD/zM7/ClaiX6tDx+TKm3/Ugc3VHnFQnBTajzioTuK29PcbGluLaSZ47kk+iQgKSem9JAoIQhAFiv8+L1f1lRFLr/AD4fV/WVET9PhRJp8KBS6DjP6v7QURS6HjP6v7QRU4QqcLLyeqpVW9MsjsEITSCBzTQhAjLjeKm03nhQm8lNp/OCYqbhiruOhstN/RhzA6vG7b+/Itdt/wB+HetiZZkf5sWYGv8A8Zbf35Frz+2jvWQj+vW8f7UZWt+q/D5s7kyZ/oGw+PX/AMZ65n6au/MHDn5rd/GeulsmNf5BsP69U/8AGeuaump/SBhz81u/jPWI7Of5nf8Au/pJOGfrQ8F8EcqFLRVO4pL3FGuW4YU2jiMkzQBxKiNG9bAynwfPjbNCzYdiBDaqoaJXj3kQ8qR3sYHH2KNdVo0acqknsSI1zU0QbO1+j7hJuEsi7c+SPYrLwfdGbUbwwjZib80F394s4xXie1YOwbX4lvMuxSUcReWg+VI7g1jfhOJAHevX2YmBsVPEIoWNDI4m8GMaNGtHcAAuMulTmeb3i1mBrVUa260vJqXMO6ap00I7QwHZ7y5fP9hZ1O0mMSb4W82+kV9pGGoUnfXWXL5Gk8eYzu2Osb1+IrvLt1FU/UMB8mJg3Njb8Fo0A+XmrOFMBYtxvcjRYYsNbc5mjV4gjJbGOtzvNaO0kL28qMua3M7Makw/BOKWm0M9bVnTSngZve/fu14Aa7tSF2zcMssTUltp8MZf4uwZhnDdHp4CKkvTGTzv5yzSN3uee9ex3mIfgVGzsoZySXhFblnl5Lu3o091eq0goU45vojlYdEzOl1EakYcpjoNfBCui2/3tP1rVuK8D4owXePczE1jrbbU6atZURloeOtp4OHaCV3ZJl5nHHD4JmdtmB4b8TEfWr9BlbiK42eow3mPjHBmJcN1Ac5xmvUb6qkk03SwSO3hwPInQ/KDBp4xiFJ66sFOPNJOL9mbefhs8SHb4zWcvzKby8D51OAafKOiGgPHknVbJzRsOJcv8xK3DdZcHSxU5DqWoY1uzUQOGscg3cxx7QRyXg4bOJsR4qoLPappJ6yrnZTxRADynOOg5cN601K89JQVeOWlrPPPlv6F5G4lKGtJZeP7Hk2PDt4xFd4bXZLZVXCsmOkcFLEZHu9g5dq27RdE3OmtpBUDDUMAI1DJqyJrvkBOntXUdtyfuWE8BwWPLvFOEbbPVM1vN5qLlHFW1Uuu9g4mJgPBvH26kxosus44IvAw51WUMA0bpic7v1rNVMcvbh67aKjDk2m2+/LNZLpvfhuKS4xmqpZUoNo4sxnlPjzAGycUYcrKCJztls5aHxOPUJGkt17NdVjdruNbZ7pBX0NTJT1MEjZIpYzo5jmnUEHrBC7+tWXOaFLcni85iYMxJbaoeDrrbdr22oiqI+bfLB0PUQuYekPlBS5b43ZXWCWKfD1xLnUroZhO2CRvnw+EGods6gg8dDv3gqZY4rUqz/DXsUnLc1nlLuye55bcs3muZKtMQ/ELRVjkzrfKDMilzNy2p7vtsbdKfSC4wN3bEoHnAei4bx7RyXt48wuzGmWl7wu9gdLWUx8W197Ozy4j7XAN7nFcLZFZluy5zNp62qlf7k1mlLXxjh4Mnc/TrYfK7tRzX0JY9r2snhka5rgHsew6gjiCCvIu0eFTwDE41qC9RvVH2PavZ8GZ2/tnZ11OO7evofKy7Ur6SvlhkYWuY4gtI3g9S8w8VvjpPYMjwznVW1lJCI6K7sFyga0aBpeT4Ro7pA8d2i0S8aFe64bdwureFaG6STNlZ1lUpqSLZCYQQmFPJjN/dEb/AIjaH/oqr+GV3DjT+i7E/wCa5/3Vw70SNf8AONodB/Yqr+EV3DjY6ZW4nP8A9rn/AHV4p2z/AMwUfCP9TMriv6r8DgmqP+kXd62Dik/7G9MP/wAnP+FK19Uf+IO+Mtg4r3dDmk154md/hStVL9Wh4/JlXb/qQOb6jzioTuKm1A8oqEVtqe42FLcW0aIKE+iQhIQlxQKNHNJCALFf58Xq/rKiKVXefF6v6yoqfp8JJp8KBSqHjN6v7QUVS6DjP6v7QRU4QqcJeCfJIJ8kyyOwTQhIICaSaBGVsU6nOhUFnBTIDvTNTcMVdx0RlPpP0dcx6Yb3M9z6jTsErwT+ta8/t3Zqs9yAeK6yY9sBOprMOyyxt63wvY8fq1WCVA8HVkDrWP4bqtHrk/LL5GWuFlWa7vmztvJSZs2Q9k2Tr4OSojPYfCF32gud+mrTn/K7C9Vpudb5Ga/Fl1+0t09G6v8AG8oKukLtXUlxcdOoSRtI/Wxy1100rW6XCmFru1u6GeemcfjNY4fuOWGwd/h+1KUubfnEdw6WmtD3HFTuKQCrcNHFUgb17kbBPYXYW7TgF2D0QMIiKnvmNqqHexottI4j3ztHyuHc0Mb+mVyPQxbdQ0ac19KMrMNtwlkxh2y+D2JvFW1dQOfhZvwh17gWt/RWD7fYl+Fw504vbPZ9fIz2O3Po6Wlcy1mzjmPL3Ki54ha5ordnxehaffTv1DT3N0Lj8VfNyvq5ayukqJ5HSSyOL3vcdS4k6kk9ZK6X6X+LZKjF9pwhDJ+AoabxuZoPGWTUDXuY0fOK5dJ1KTsBhMbTD1cSXrVNvs5fX2nWBWqp0PSPfI6f6LVrsVXgXMOe+X42OnkpqajluLIDM6CJ73l2jBvIcWtatkDL7IXwYDc7araI3n3Il+9aE6OGL7Face1OEsWHSw4khbQVLtvYDHh21G7a97v1bry2teS6OxBL0fsMYkqLBdsvsYQVVMdCfHWaPHJzTzB4govYunf1o1EvWyks9W1ZJbMnyaefj3lXjFJqu5SSy79XyZ5rct8iCNf5bapw6/ciT71TNlvkS5oZ/LbUiM8f9ESnX9akNvnRwERkGB8Xgej48xTcPHIDFWJKex2jAOMZqioO/wDnzNiJo4vcdNzRzKZc4RTk9GS/1/UqI5SeSUP/AN/U030qbfYqO04Ckst5N4hFtlpYa90RidUQxPGwS07xptOG/qWM9FKko5+kVb6irlEfitLU1DHFu1suEThtac9ASdOxef0jMXWW+5nRWDDDg6w4dphbKJ7X7Yfskl7trn5R0157OvNYllTjM4DzYs2JCwvgp5tmpYOL4XgskHadlx9oVtbWlaeBypJetKMml/qbaXdsaXcbOjRmrLTzyOujgTIqepkk/ltq3ukcXvd7kS+USdSeKTsvchwDpnTVac9LTJ969W+U/R+wxFRtqsHYnrKStgbU01yo69joKhrgDqxx6teB3jcvIZfOjhINo4Hxg0D/AOuZvVNTnTqRU4qOT/1/Uxk4Ri2pRgvbU+ohl7kTJq2PO2qHfaJfvWOZzYewLa+ijWUuFcYSYkipL1DO2aSkdTmCR7SxzAHcdW79yyNt66OdXVQ0VFgHGlRUSvDI4oaxhc5x4ADmVrfpPYjwhYLRRZW4Mo5qVrZxdLlFPUCd8Mpj2WROeNxIBJIHDyetd04ekuaNOmlq1J7NWaS2t7Xlly9qJ+GUnK4i4Rj7Nefm8jmNj9iUEda7y6M+YYxdlSLBWTbdysWzAS475Kc6+DP6Ohb7G9a4G2vK1W5ujXix2Gs9bXHJLs01y1t8wJ3ESeYfY8MVr2ywlX+GTyXrQ9Zezf71mjR4vaqtQfVHSHShwe3EOT8eIIY9qrsc+04gbzBKQ13yPEZ/SK4OqI9mRw7V9UbraqbEFir8P1v+7XGnkpJewPaW7XsJB9i+YuJ7TUWTElba6tmxUUs74JG9TmuII+UFUf8ADnEvT2craT2wfk9vxzIHZ+51QdN8jwShvnIPemzzgvSjTcjofog0rpukAycA6QW6oefaA37S7MzHqW0uTeKJidP9HvZ7XOa37S5d6FtrL8X4kvJb5MFBHTg9skmv7Iyugc9K/wARyNuTddDV1EFMO3yvCH+GvEe08/T9pYQX/rpX93zMnic86svD5HGDiX15+Mth4+k8U6JOHKY7vG77UzjtDIms+0tfRDbrdw13rN87X+52UuXNh10cKCouL2+ul3fqYthlquaMe9vyZCtlnWiu76HPdQd5UInepVQdXFQ3HetrTWw11JbClySClvTyJCGjRJPkgASQhAEeu8+L1f1lRVLrvPi9X9ZURPw4STT4UCl0PnTer+0FEUug86b1f2gipwhU4WX00kJgjDS7k+SNeSABCEckCMrYpMLiHKM3cVejO9NzG5rYbu6OV2ioc9bLTVDgILgZLdKDwImjdGB8rmrzsR2+W2YkrKCZpbJTzPhc09bXEfUsJwrc5rTiSiudO7SammZPGepzXBw/WFvPPS2wx5kzXukH8yvcEV1p3DgWzMDj/wB20slfR9Fexl/Msvd/yzMX8dNVP7+9hnvRdvTRc75YHv08PTMqmDrdG7Q/9sh+RZj0m7D7udHW6SsZtS22aKubpxADth3/AGvJ9i0PkhfmYfzjs1TUyBlPLN4rM4ncGSgsJPdtA+xdkX+zxXzDlzsFYAIq2mlpJNRw22luvs119i867QN4fi9C9W7NP3Pb5EajPRJNcn+58nZmaSEK2B5S9jEVqqbLiKstdYwsqKWZ8ErTyc1xaf1heQOK91pzU4qS3M2lOWqKZk+CaFlxxraqGT8XPVxRO7nPAP7V9P6sgV0wYAAHkADkAdAF8s8PXCW2X2kr4DpJBM2Vve0gj9i+oFJcaa822mvNG8Opq6FlXE4HXVsjQ8ft0Xkv8Toz/Ily2+/YZPtFGWcXyOAOkjUS1HSOxGZNfIfDGAeoQsAWojxXQfSxw9Jbs6zdxGfA3Sjina8DcXMHg3Dv8hp/SXPjhvXoXZmrCrhdvKG7RFe5ZPzNDhk1K2g10RVHI5jgQd637lx0lqzD9DR2jH2GqDGVvo27FLLXRtfUwM9EPcCHt7Doe1c/FGpU+9w6hexUa8c8tz3NeDW1EmvbU68dM1md0/53GRHiW27KeEzBv4n3Jg/e8LotK5k9JitxFQ1tmwBhq34NtVc3wdU6hjaypqG+iXtADW9g1PatAanXRLfqoFLs7aQkpTzlltSb2e7Yn7cyPSwuhTlqUSpzy470NeWnUbiqUK9yJ+XI2/lhnvfMB0LLBdLbRYkwz4XwptVxYHiJ2u90TiDsHs0I47t+q6IoelpkVJbmC4ZTU8MzR+Lba4ZBr2OEg/YFwzqjaI5qkuMAtatR1Y5xk9+l5Z97W1Z9+WZBrYbRqy1NbTqTHXSutknhG5YZfWjDVS9roxdDSxidjTx2Gt1DT2lx7lzJXV9Vca+atrJ5J6iZ5kkllcXOe4nUkk8SSopJQpdjhdvZZuktr3t7W/a/huHrezp0F6iGO9e7hSaSDF1snicWvjqopGkdYeCP2LwgFsTJvDMmKc58PWhrCWPrGSynThHGfCPJ/RaU5iFWFK3qVJ7km37guZKNNtn0hefLdyOu5fPzpIUDKLpF4oawACWpbUaAc5I2yH9bivoJsmWYN9846fKvnJnXiOLFGdWI7xTSCSmlrXtgePfRs8hh9rWgrx7+GkJu7qyXDpWfjns+ZkOzqfpZNbthrY8VXE0ukCRGqm26B01ZHGxhe5zgA0cSepe0zlpWZs5y0xzO5+iLh82zJutvMjNmS51x2TpxjiaGj/uL1J6T15bT4csNiY7R80ktY8dgAYz9ZkW1MAYbGEMrrDhrZAko6NjJQOcpG1J/3OcuYekHiAXjOCtpo37cFuayhZpw1YPL/wC9z14ThU/8Sx2td8k218F5GLuZ65yfV/fwNcWelkq7nFCwEvkeGNA5knQL1+kncGHNx1igI8BZaGmtjAOuOMF3/c5yyLJa0w1+aVtqKsDxKhLrhUuPBscLTISfaB8q0rjq+T4ixxdL3UuJlraqSodryL3F2n616DYQ9LfuXKC82/28x3DYa6zkYnM7eozlekO9WSd62MEaqCyRSUkykE4OghCOKAGkhCALFd58Xq/rKiKXXefF6v6yoifp8JJp8KBS6DzpvV/aCiKXQ+dN6v7QRU4QqcLL6EJe1MEYq5JITAQAJoRzQIMcVeYdHKwrjSuZHEtx6tFIWTNIPArpGqlbjTovWK8g+ErcNVD7TUnifAP/AAkJPYDq0dy5lgk0K370e7xT1t2u2XlxlbHSYnozSRucdzKlvlQO+dq39JZvHaL9Eqsd8Hn9fLMpMSouUM1vMLpJ3U9wZICW7LtQRyXfOD8RMxZgC0YhY4OfU04E+nKZvkyD5wJ7iFwZfbdUWq8z0VSwxzQyOjkaeLXA6EfKF0R0ZMXNfT3DBdVP5T9a6ja4++aNJGjvaA79ArFdrLJXdj6aG1x2+zmUqakk1zNOdLLBBsWbn+UFNAW0d7i8Z1A3CZujZB367Lv01zu4aFfSLPnAJx9k3XU1LD4S527WuowBqXFoO2wfGbru6w1fOWphdFM5pG8LT9hcXV9h0acn69P1X4cn7vNM02F3Gunpe9FEMhY8Ebl2v0XMyob3g04BuM490bcHS0O2d8tOTq5g7WEk6ei4+iuI+C9/C2I7lhnE1FerTVvpqyklbLFKz3rh+0ciOY1Ct+0WDQxazlby2Pen0fI7xGzVzScTubpEYAdjbKKapooPC3Szl1XAGjVz49PwrB7AHadbO1fP2oiMchaRpovpVllmRaMzcHMvVAWQ1sOzHX0Oupgk04jrY7Qlp7xxBXI3SMyodgfG77zaqYixXV7pafZHkwScXw9mnFvYewrEdhcUnZVp4NeerJN6c/NfNddpT4LcuhN2tXetxocqlVubodCqV6wjWJiQgoCDoEIQlAEckIQAIQqgNUgjK4mbTwAF2b0T8vH2vDtZj65U5bNXA0lv2hvEQP4SQd7gGj4rutc75O5bVuZOYtLZInPho2fh66paNfAQNPlH4x1DWjrIXfGIL/hnLfLx1yrQ2jtFsgbBT00ZG0/QaMhZ1uOn7SeBXmvb3GJaI4VbbalTel06e34ZmZxy7bStqe2UjDc+8yYsAZX1FNSVAbe7sx9NSNB8qKMjSSbs0BLQfSOvvSvn3UzGWVzjzWX5k4/u+YOOazEN2k8qY7MULT5EEY82NvYB8p1J3lYSdS5aHstgUcIs1Te2b2yff+xOwqxVrSSe8G7yt19GzA7sX52W0zQbdBbD7oVJI3aMI2GnveWju1Wm6eIySgAa719AOjFgE4Pyibeq2LYuN9LalwI0LIBr4Jvt1L/0h1Jjtpi6w/Dp6X68/VXt3v2LadYlXVOnkt5t6/XqDDmF7liGq0LKGndPoffPHmN9ri0e1cA3KsnuN4mqql5klleXveeLnE6k/KV0x0lcYNt+G6HB9LOBNVkVlU0cRGNRG0952nfotXMlupZa24RwwtL5JHBrWji4k6ALF9kbH8NZuvNZOe32cvqZaTy2vkbLs8wwd0csU4md+DqrwWWOidwOy7y5yP0Rp7VzVWS7cznE81vjpBXKOzusWWtFMHRYeowKvYO51ZKA+U+zyW+wrn+d2/ct1gFF+idaW+bz9nLyLvCqDhDN72R3HerR0JVbj2KhaSJeIRO9JB4oXR2CfJCSABLgUykUoqLNd58Pq/rKiKXX+fD6v6yoiep8KJFPhQKXQ+dN6v7QURS6HjN6v7QRU4QqcLL/ADQhCYIwJjikmgBlLmhNKAKppVCY4rlnLRIjdoVkOH7pUWy8U9dSyuinhkbJHI06FrmnUEdxCxpp3qdTSbLwdVGr01KLTItxT1RaOm82aOnxPabNmhaomNpr9BrWMZwhrWDZlb2akbQ71r3CeIK3C2LaG9UL9iopJmysPIkHgew7wewrLMjb/SYitVzymvc7WU96Altk0h3U9cweR3B48g/orCr5aKyy3mooq2F0NRBI6OSNw0LXA6ELGUqfopSs6m5bvB/TcZWpTcJuD57vvzO/rLeKHEOHaDEFqd/NK2ITRjXUsPvmHta4Fp7lw10lsrH4LzEkvVtptmy3dzqiDYHkwycZIuzQnUdhHUVtro55itobk7A94qA2krn7dE950EVRpps9geAB8YN6yt4Zh4Gt2YeAK7DFz0iMo26ecjU08zfNf9RHMEhYS0uJ9mMXzf6U9/h9Y/DxHrau6M1LlzPl05h2tNFdghke8BrSSt+Yf6K2Yt6vU9PcKanstJBK6N1XWv3SaHQmNjdXPB5HQA9a3bZ8m8kspaKK6YxuNFW1zBtCa9Pa2Mkfk6YE7Xt216bfdsMPtsoQl6Sb3Rj6zfuLuridOKyW19EaCyMtea1Bi6nvmBrFU1MWvg6h0/4OkljJ8pkkjtG9u7eCARwXZeMcIWzHuB6rDN+iDIqqMHaYdt1PKBq17DoNS092o1HNabxZ0uMF2pniOFLLV3Z0Q2I5JAKSmaPgt0LtOzZatVRdLPMN2L4bjNDahbY3eXbIoNlkjTyMhJeD1EH2HgsViGGYzjdxG9p26ouG1NvKTy2r9s0vEp61rdXU1VjDTltz5moMf4Ku2BMb12HLxDs1FM/QPaPJlYd7XtPNrhvCxIruDFNLgzpO5YPrcIyR0+LbZGXx0lSQ2Zo4mF598xx8143B3HTUhcWXO3Vdruc9DXQSQVEDzHJFINlzHA6EEciCvQezuMyv6Tp146K0Nkovfn1Xc+RoMPunVhpqLKS3ogFCChaQsx8kkISgCfPRUppAKgvTs1orbzd6a3W+llqaqokbFFDE3ac97joGgdZK8+Nu04ArsPJPAdgygwIM3Mx6qKhramLW208w1khjcPOaziZXg7gPNadTprupcbxaOG27qZapvZGK3yfJIg3tyqEM975LqbhyhyxpMrcvorUWxvu1XszXOoZv2pNN0bTzYzUgdZLjzWhOklZ8173en19wsUxw1ROc2iNA7w8MbTxkkLd7Xu5lwGm4DcF5eLelrjCtxU2owlBTWu1QktZTVMLZnTj0pDyPY0jTrPFZlg/piW+SaODF2G5aR58l1Za5NtvtjedQO5x7l5pa4XjljdvFatBVZS2tZ+tHw5btmzPZsM3TtbunVdxOOpv3o5DqKeWN522kFWAwl2mi73rcH5A54RPqLPV0Ed2kG0ZrW4U1SD1yQOAD+07OvwlpPGfRRxth2pdU4edHiSh13eKjwdQwfCicd/6Jctnh/bGyrv0VfOlUW+M9j89hcUcThL1Z7H0Zh2Q+WT8xsz6WhqY3e5VJpVXB45RNPma9bzo0d5PJfQ2rrLfaLRPX1bm01vooTLIWjQRxsHADu0AHXoFg+TuWlHlhlzDa2sY+61WlRcZ279qTTcwH0WDcO3U81rvpH5hMip2YCtVT+EBbNcyw8xvZD7POI69kcl5vi93LtNi6pUv0YfDm/buXdkU15cemnnyRo3HmKqvGWO7hfqppa6plJZHrqI2Dcxg7A0AexZjlHb6O1y3LMC8xNdbsN0/jew/hNUHdDGO0v0PsWtbZRT3C4xwQRuklkcGtY0alxJ0ACzzOq8wYOwTaspbc9nh6fS4XuWM/jKt7fJiJ5iNp+U9i21WkqjhZU+e/uit/09pFp03UmoLxZpDFF7rL7iStu1fMZaqqmfPK8++c4kk/KVjkjtSr879pxJURx3ra0KahFRRrKFNRikUOOqpJ3JnjqqVKJSQaoQhAoIQlzQAFCNdyEp0WK7zofV/WVFUuu8+H1f1lRE9DhH6fCgUuh4zer+0FEUuh4zer+0EVOEKnCy+hCAmCMCYSQgBlCNUJQGhHJLVIBWCr8T9CowVxpXEkNyWZkNmuU1vuMNVBK6OWJ4ex7DoWkHUEHrXSOL/F808tIMzbWxvurSBlJiGnjG8SaaMqAPReBv6iFytFIQRvWzsqMxZ8DYsbVSRCrttSw01woXnyKmB25zT28weRAWdxexlUSrUuOO7v6r2/EpMQtda1LeW4ZZaOsbIxzmPYdQRuIIXaGUGZDMwcI+BuEzRfqBgbUtJ31DOAmHbyd26Hmua8yMFU1krKW9YfmNdhu6s8Yt1YN+03nG7qe07iOxYvhfE12wliilvNpqXQVNO/aaeIcOBa4c2kagjmCstimH0sYtMlskt3c+j+DKVPVv38zsjNe1Y4u2XNUMvr1LbrvD+FDIg3bqWAb42uI1a7mCNNSNOa+ceIK671l5nmvM9VPXbRbLJVPc6TaB3hxdv1X0wwRja049wrHerURFKzRlXRl2rqeTTh2tO/Zdz4cQVprpC5BMxhSz4zwdSNbe42l9ZRRt08dA9+wflBzHvu/jQdjsap4PcysL6Cjm+LLan0b5p8ny8N1hh1xGlLTNb+Zwy57id51SDyCr9XSy01Q+KWNzHNJBa4aEHtUbvXt0Wms0amLTWaPWsmI7zh27Q3OyXKooKyF21HPTvLXNPf1dnArLseY2tGYtujv91o2UGL4mtjq56dmkFzaNwkLR+LmG7X3rh1EaHXXclqo1SxpTqxr5ZTjzW/Lmn1T6Px37Tl0IuSnzEeKSaRU1EgSEISgPmmFSqgkYGZYAvOF8M3k4jxDbReZ6PR9DanjSGabi187vybeOyN7joNw1KtY2zCxRj/ABJLe8S3SWqncSGR67McLfRjZwaP289ViSah/gqTrfiJLOW5N8l0XTPn157kMujFz1veVl7iVU155FWwFehhdI7QBSXkjqWSROt9XVU9UySnkfHK06tkY4tLT1g8l9Bej9acxKLLxtzx/faysFY1r6CirPLlgi9N7z5Wrt2jSdw792o+jj0fjMaXH2OKAeKDSW226dv448RNI0+8HFrT53E7uPUeJsTWjCOGKnEF9nLKWEaBjfPneeEbBzcf1DUncF4124xylf1VhlnBTlnteSe3on8WvDqZnEbmNSWiCPDzMzApMu8FPuYdHJdKjWO30zt+0/nI4eg3XXtOg61w9X11XebvNW1cz5qmeQySSPOpe4nUknrJK93H2NrrjvGNRerg/Qu8iGBp8iCMeaxvYOvmSSeK9DLfBL8VX576yYUVooYzVXGvk3MpoW7ySes6aAcyrLB8Mp4Naap8T2t9/RfIq29KzXsMowJS0WAME1Wa9+ha6SmJp7JSyjdVVZB8vTmyPie0da53xDequ9XqquVdO+epqJHSyyvOpe5x1JPtKz7OHMdmMcRR0dniNJh22R+KWuj4eDiHv3fDcd5PcOS1LNJqeK1eDWM4p3FZevLyXJffMucOtdC1S3luR+pVlxKbnaqglaOKyLuKyEVSmTvQuxwCjckgIFQc0J6pJRRIQhKBZrvPh9X9ZUVSq3zovV/WVFTsOEfp8KBS6HjN6v7QURS6HjN6v7QRPhCpwsv80JBNMEcEIQgQEFCEAGu5NJCUCocUwd6oCqSNCNF5p0KlwSlrgQVBad6uNfompxzGZwzN+5RZi2yO2z5f44c6TDFxdqJuL7dPwbPH2ekOY/Xax3gW5YMxHJQ1mzLE4CWnqot8VTEd7ZGHmCFpWmqXRvDmkhb+y0zHsl+wszLjMWctte0fcy7O8p9rkPI9cJPEcuPdk8Rsp21R3NBZp8S+a7/iZ69s5ReuB5OAsc3nAmKIrra5t48iaF++OeM8WPHMH9R0IXaWD8YWXHGG2XqxS7ho2opXu1kpn+i7rHU7ge/ULi7HOCLvgzEL7dcYRoQJIZ4jtRTxnzXsdzaVawXjm+YGxFFdLPVGOVvkvjfvZMzmx7eYP/7GhWYxrBKOMUlVpPKfJ/J/ewrk0zeee3R3pMdRz4pwfBFTYhAL56UaMjr+0cmy9vB3PQ71w9dLTW2m4TUNfSy01RC8xyQysLXMcNxBB4FfTbAOYVgzDsvjVqkFPXxNDqq3Pdq+L4TfTZ28uB054xm/kdh7NO3uq2eDtuIYmaQ3BrfJl04MmA84dTuI7RuVf2c7XXGEVFh+KJ6FsT5x+sfh8LWzxCVLKM9qPm8RoqSFmONsAYkwJiSay4jtslJUs3tJGrJW8nsdwc09YWJOYQV7LQuKdeCqU5Zxe5o0dOrGaziy0hVEKlPjyYklUUaJcxRAJoT01SCAmAm1up3L2LFh664gvNParPQT1tZUODIoIGFznnsATdSpGnFyk8khudRRWbPPp6aSaQNa0kkrr7ILo2CHxbGeYlBo3dLRWeZu93MSTg8uYYePE7txzDJPo22zAwgxHjKOC438aPhpdz4aI9fU+QdfActTvW6MV4ssmDMOSXvEFV4OEaiKFm+Wof6DBzPWeA5ryLtN2zqXs3h+E7c9jkufdH6+7qZ69xFzzhT3Ei+320YXw9UXy+1baWhgG86aue7kxg5uPIfsAXFeZ+Zt2zCxO6om1prfASyjomu1bC3rPW883fUAlmZmZe8wb/4zVv8AA0UJLaShjPkQNP7zjzcd57BoF4OFcKXfFmIKe1WejfVVUztA1vADm5x5Acyu8CwKlhdL8RcNa+b6FO2ks3uL2DcH3fF+J6ez2qDws8x4nc1jRxe48mgbyV72bGO7RYcNDK7AtSya1U7w+53KPcbnUDnr+SafNHA6a9RU3HuN7Hl3hWpy9wHVsqa+ob4O936E/jjzp4TyjB3EjzlzvU1LpJC4lajD7Od5UVxWWUVwr5v5Llv37p9laOo/STLdROXvJJKhvdqm92pVpxWthHI0UIZCJ3pIRyTo8kJCEFB0hJpISihvQj2oQAIRqhAFit8+L1f1lRVKrfPi9X9ZUVPQ4R+nwoFLoeM3q/tBRFKouM3xPrCJ8IVOEvo1VIKqTLI7GhCEgguCEFJLkKipCSaAY0BCECD4KoOVCaRoRokMfoptNUOjeC0rzAVeY/RMzhmhipTTR0JlzmpaK7DkeAMymyVVh10org0bVRannmzm6PrZ8nUrWOMu7nhOtjme+KttlU3wtFcqU7cFTGd4c1w59Y4haLhqHNIIK29ltnDUYdt78LYkohfcKVTvw9tmd5URP9ZC73jxx6jz61lr3DKlCbr2q3749e9dH5PzKG7sWnrp7yDZb9dsOXuC52mtmo6qndtRzRO0c0/d2c11rlhndZ8awwWm/ugtl9OjWu1DIKs/B5MefRO48upaJxVlvRS4fOMMCV/u5hx53yMH4ajJ/q52cWkdfArWn4alm1GoLVQ32H2mMUspLKS9jT++RWqW3LLb0+/id84zwPhzHWH5LFim2NqYRrsP02ZYHekx3Fp/UeYK4fze6OOKMvpJrta2PvOHwdRWQs8uAdUzB5vxh5J7OC29lj0gq60xQWTGhmuNvboyOsHlVFOOQOv4xo6jvHI8l0vbrnbL1Zo7laa2nr6GcaNliO013W0jketp39iyVre4p2VrZcVF8uT8P5X97SXbXU6Dzju6HyYlgdGSCNCrJC7zzW6LWHsWGe9YLdBZLq7V76MjSlnPZp+LJ7PJ7BxXG2LsC4kwXfZLViO0VNBUs4NlbuePSa7g4doJC9ZwPtRZYvD8mWU+cXvX18UaG2v4Vl3mJo0V10ZB4JNYSdAtJmT9RQBvV1kZcdAF6Nqslxu9yhoLbRT1dTM4MjhgjL3vPUAN5XWGVPRKDDBe8y5Nhu57LLTv8o+ukHD4rd/aOCpMZ7QWeE09dzPJ8lzfgvtES4vKdFbWaLyuyWxbmbdAy00ngLfG7SouVQCIYezX3zvgjf3Deu6stMpcJZXWbwFkpfD3GVgbU3Odo8NL2D0GfBHt14rNKCgttnsrKG301LbrdSR+THGGxRQsHE8gB1krRuZ3SEpbZFNZsBSNqKreyS7ubqxnqWnifhnd1DmvIcQxnE+1FX0FutFHpy/3Pn4f8mcurydfuRsPMTNHD+Xducyrc2tvL27UFtjfoRrwdKfeN7OJ5da4+xlja/Y4xFJdbzWOmmcNlkbd0cTOTGN4Nb//AKdSvFq6uvu1wkqqueapqJnF8ksri5z3HiSTvJWaYKy5qLzSy3291cVlw3SeVVXaq3Mb8Fg9+88AAtJhuE2uDUtTec3z5vuS+RBk8ti9x4+CsEXjGV+bbbbTg6Dwk08h2YoIxxe93BrQvextmPY8DYbqcBZZ1XhTM3wd1xC3yZKzrjhPvYu333dvPlZjZu0ElgfgjLqlltGGmnSeR26pubh7+Zw971M4dfUNI1FQ6QkudqVobPDql1JVrpZRW6Pzff3bl47rG0sXN66hVVVTpXlznaqA9+qHv1VlzuS1dOmorYaCnTUVkhk8VQSmSkU6h9ICkhHauhQSQhB0JPRCEAGqEapIAEIKpBOqUC3W+fF8T6yoqlVvnRer+sqKnYcI/T4UClUW8zfE+sKKpVFxm9X9oInuCpwl1MJJpoYGE1Sn2pBMgSTPBJKKNNJHNIA9U0kJDkaEIQA1UHFUIQI0X2v05qTFMWnUHeoIOiuNdoU1KGY1KGZsPAWZOJMCX9tzsVwdC5w2JoXjbiqGc2SMO5zf2ctFu2GiwNnHTeM4PFPh/FbhtTYfmk2Yao8zTPPP4B9nWuVmS6HivRorjPSzslhlcx7SC1zToQesFUV/hEa79LTemfVfPqvtZFTdWEaizW82beLBcrHdZqG4Uk1LUQu2XxSsLXNPaCvXwVmFiTA138cs1e6NriBLTv8AKimHU9h3Hv4jkQvTwznVasSWmHDmbdFJdIGt8HT32nA8epBy2j/WtHUd/epWKcrqmitDcR4ZrqfEOHZfMuVB5QZ8GVnGN3WCs/Wlp/6e+hv2Z/8Aq/vo/Mo6tOdF+vu6nReAM6ML43ZHR1b47NdzoPFp3/gpj/y5Dz+C7f1ErMMUYSw/i+ySWXFNmp7jSnhHM3yoz1sdxYe0ELgXZqKV+7aGi23gDPrEuF2Q2+7k3m1M0aIah58LEP8AlycR3HUdgWRxHsnKEvxGHS0tbcs/g+QRq5bfNffw9xAzH6IdzozLcsvKw3On1Lvc6qcGTsHUx25sn6j3rGsvOiljXElUyqxOw4ctoPlGpbrUP3+8i5d7tPauxsIY+wpjeEGwXJpqtNXUM+jJ2fo++Ha3X2L1b7frLhq2G4YgucFvg37JmPlSdjGDynHuCZj2xx2jT/BSWdTk2vW+j8cier+soZZ+0x3AWV2C8t7d4vhq1NZUubsy3CfSSol736bh8Fug7FexvmLhfAFJtXurMla5usdupyHTP6iRwYO13sBWl8e9I2uqBLbcEQvt8B1abhKAah/xRvEf6z2haFqqyuudZJPVzSzyyOLnySOLnOJ5kniUtj2Yr3lT8Vic22+We1+L+SIE6jk83t+/v9zO8xM4cS47ldSum8QtIdqy3UziGdheeL3dp3dQC1/T0VVXVDWRxvlkc7ZDWgkuJ5Ac1mOD8tr1iiKWujENFa6byqq51r/BU8DeZc88T2DevUu+aGDcs4ZbbllA263pzSyXE1bFujPPxaI+b8d2/sK2NDRS/wCmsYZtdNiXi/tiU4zqvKHvJ0GEcL5aWiLEOaUzvGpGeEo8NU79Kmo6jKf6pnfv/YtUZjZtX7HtVHBU+CobTS+TR2mjGxT0zexvN3W47+7gsMvV/uV6uc9fc66erqpnF8k07y97yeZJ4rxZJSeav7DB1Tl6au9U+vJeC5fEu7TD4w2vayuaYlxJKjOfqVS52vEq24krQRhkXEIZDc7eqChJOjqWQIRqhKKCOW9CSBUCEIQKJNGiSUA1SRyQgBIKEIAtVnnRer+sqMpVbxh9X9ZUVOw4R+nwoFLof6/1f2goilUXGb1f2gifCFThLqaSE0MAmkmgBpc00kAHJNJMIAE0k0ggJ6pISCAmkhADVWqoTQBcDldZIRoo6qDlw4jbjmT4qgtOoOizTA+ZOJ8C3j3Qw9dJaZzvJliPlxTt9GRh3OHf7FgDXK62TTmote1hWi4VFmmRqtCMtjOpLbiHLHNSMMrvFsEYlfu2hvttU7v4wk9vk9qxzFmX2IMJVvgbrQPjY8bUM7PLimb1seNxC0TBVvYQWu0W0cC524owjR+5Mj4LzY37pLRc2+GgI+CDvYe1pHtWYr4NWtnqtHmv5X8n9c/YUVxhji9VLZ8BwVFZQ1DJqeWSKVh1a9hLS09YI4K/cLvebzXOqbpcautncNDLUyukdp1ak6rYVE3KjMUNOHLu3Cd7k/8AdN4l1p3u6oqjgOwO0KlVmEsB4Ci8PmPiiDxsDaZZbNI2oqZeracPJjB6yVVyu1GemVN6+mW32csu/PIq3TqqWnRt8vvzNeWHC15xHdmUFpt9RWVLzujiYXHvPUO0rOK2gy7ytZ4TGNbHiK/sGrbBbpQYoXdVRMNw7Wt1KwzF+fNzqbVLh3BFvhwnY3eS6KhcfGKgf82fzndw0HetN1NdJO8ue4nVWVDCrm723D0R/lW/2vl4L3ljb4ZKptqmwcf5vYmxwW0dXNFRWmHdTWmhb4KmgHLRg4n4R1K1xLUOfvLiSrEkh14qw55K01rZUreChSjki+o20YLJIuPkJ5qyXapFypJU1RJajkBKWqNUl2dpD5JaoRzQdC5oTQlDISEIQKBSPBNI8UACSEkoD1S9qEIAEISQBRW+dD6v6yoqk1nGH1f1lRk7DhH6fCgUmiP4Z7fSYR9f1KMrtPII6qN54A7+7mlks0xZLNNErmhVPaWSOYeIOiSZI4IRzSQA96EIQAIRohADQhCQBoQkgQaEk0gAnqkhADTVKaBMioOVQcraEmRzkX2v0Kutm0UTXRVBy4cDhwzPRZVObvDt6bqyRw0c8leeH9qZf2lN+iQ36Fby++YniSVac8nmrRd1KnUpxQyHFDIrLlRrqjiku0jtICkUylxSnWQIQlySnQaoQmgBITQgBIRzSQAHiluRr1JFKAIQhAAhCWqADVJMpxsMkrWDmdEu4XcWq0/hmN9FgH1/WoyuTvElS944E7u7kradiskh+KySQIQhdHR6DX+FpmSa+U3yHd/I/J+xJRqebwUnlb2O3OHYpbm7DgAQQRqCOY60xJZMjyjpZSmknxSHIckc0IQAIQhAD5oSQgBoSTSACaQQgBoSTQAIQhAAnqkhIJkNHekhAmQ0apIQGQEp6pIQGQ+5LVCEC5AkhNKKJCEIAEtU1SUAVc0aqlPVKAtUaoKSABCEIAEIS1QAIQhKKCqLvA0z5PfO8hv1n5P2oYwvdvOgG8uPABRqibw0vkghjRo0diVLNixWp5FlCEJ4kAhCEACk09QGt8DNqY+R5sP3dijISNZ7GI0msmei5hbodQWneHDgVSFGhqJIdWjRzDxY7gVKZJTyjyH+Dd6L/qKZcWhiUGhoTdG9m9zSB18lSkOQQhCADVCSaAGhJCQBo5IQgAT1SQgBpIQgBpI7EIAEa70FCADejkhCABNJCAGhLVCAGjmkhAAlqkSUt6UCrVU8kIQAao1QhAAhCEAHJCEtUAGqSfFVNikeNWtJHM8kbhSlVMjL9TqA0cXHcAk58EXnv8I70WHd7So01RJNoDo1g4MbwC6SbOlFyLlRUNc3wMOojHEni49Z+5RkITqSSyQ8kkskCEISighCEACEIQAIQhAFcc0sX4uRze4q8K6ced4N3xmBRkJHFPehHFPeiV49L+Th+Yl49L+Ti+aoyEmiPQ50R6Enx6X8nF81Hj0v5OL5ijIRoj0F0R6Erx6X8nF81Lx6X8nF81RkI0R6CaI9CT49L6EXzUePS+hF81RkI0R6C6I9CT49L6EXzU/HpfycXzVFQjRHoJoj0JPj0v5OL5qPHpfQi+aoyEaI9BdEehJ8el9CL5qPHpfQi+aoyEaI9BNEehJ8el/JxfNR47L6EXzVGQjRHoLoj0JPjsvoRfNT8el/JxfNUVCNEegaI9CV49Lp+Li+ajx6X8nF81RUI0R6CaI9CT49Lr5kXzUeOy+hF81RkI0R6C6I9CT47L6EXzUeOy+hF81RkI0R6Boj0JPjsn5OL5qPHZPycXzVGQjRHoGiPQkeOSfk4vmp+Oyfk4vmqMhGiPQNEehJ8dk/JxfNR47J+Ti+aoyEaI9A0R6Enx2T8nF81Hjsn5OL5qjIRoj0DRHoSPHJPycXzU/HZPycXzVGQjQugaI9CQa2f3uw34rArUk0sv4yRzu8qhCVRS3IVRS3IEIQlFBCEIAEIQgD/9k=" alt="Photo de Nathan OPPON" style="display: block; width: 110px; height: 110px; border-radius: 4px; object-fit: cover;">
+          <button class="photo-edit-btn" onclick="document.getElementById(&#39;photo-input&#39;).click()" title="Changer la photo">✎</button>
+        </div>
+        <div class="profil-intro">
+          <h3>Nathan OPPON</h3>
+          <p class="role">BTS SIO · Option SLAM · 2ème année</p>
+          <p>Lycée Jean Vilar – Plaisir<br>Passionné par le développement logiciel et les nouvelles technologies.</p>
+        </div>
+      </div>
+
+      <!-- COMPÉTENCES -->
+      <div class="card reveal visible" style="transition-delay:0.15s">
+        <div class="card-title">Compétences</div>
+        <div class="skill-list">
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">BTS SIO SLAM</span>
+          <span class="skill-tag">Veille technologique</span>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="card reveal visible" style="transition-delay:0.2s">
+        <div class="card-title">Formation</div>
+        <div class="skill-list">
+          <span class="skill-tag">BTS SIO SLAM · En cours</span>
+          <span class="skill-tag">Lycée Jean Vilar · Plaisir</span>
+          <span class="skill-tag">2025 – 2027</span>
+        </div>
+        <p style="color:var(--muted); font-size:0.8rem; margin-top:14px;">Certifications complémentaires à venir…</p>
+      </div>
+
+      <!-- CV -->
+      <div class="card reveal visible" id="cv"><div class="card-title">Mon CV</div><img class="cvimg" src="assets/docs/cv-apercu.jpg" alt="CV de Nathan OPPON"><p><a class="btn btn-outline" href="assets/docs/CV_Nathan_OPPON.pdf" target="_blank" rel="noopener">Voir le CV</a> <a class="btn btn-outline" href="assets/docs/CV_Nathan_OPPON.pdf" download>Télécharger</a></p><div hidden>
+        <div class="card-title">Curriculum Vitae</div>
+        <div class="cv-block" id="cvBlock" onclick="document.getElementById(&#39;cv-input&#39;).click()">
+          <div class="cv-icon">📄</div>
+          <p>Aucun CV chargé<br><span style="font-size:0.75rem;">Une fois ajouté, il reste enregistré dans ce navigateur</span></p>
+          <button class="btn btn-outline" style="font-size:0.75rem; padding:10px 20px;">Ajouter mon CV</button>
+        </div>
+        <a id="cvLink" href="#" download="" style="display:none; margin-top:14px; color:var(--neon); font-size:0.82rem; text-decoration:none;">⬇ Télécharger mon CV</a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- BTS SIO -->
+  <section id="btssio">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Présentation du BTS SIO</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="bts-intro reveal" style="transition-delay:0.1s">
+      <div class="card-title" style="margin-bottom:16px;">// Le diplôme</div>
+      <p>
+        Le <strong style="color:var(--white)">Brevet de Technicien Supérieur SIO</strong> (Services Informatiques aux Organisations) est un diplôme d'État de niveau Bac+2 (Niveau 5), conçu pour former les professionnels de l'informatique de demain. Cette formation polyvalente permet d'acquérir des compétences solides dans la gestion des infrastructures réseaux ou dans la création de solutions logicielles.
+      </p>
+    </div>
+
+    <!-- STATS -->
+    <div class="bts-stats reveal" style="transition-delay:0.15s">
+      <div class="bts-stat">
+        <div class="bts-stat-num">1 600</div>
+        <div class="bts-stat-label">heures de formation<br/>sur deux ans</div>
+      </div>
+      <div class="bts-stat">
+        <div class="bts-stat-num">13</div>
+        <div class="bts-stat-label">semaines de stage<br/>en entreprise</div>
+      </div>
+      <div class="bts-stat">
+        <div class="bts-stat-num">Bac+2</div>
+        <div class="bts-stat-label">diplôme d'État<br/>Niveau 5</div>
+      </div>
+    </div>
+
+    <!-- RÉPARTITION -->
+    <div class="card-title reveal" style="transition-delay:0.18s; margin-bottom:16px;">// Structure du cursus</div>
+    <div class="bts-repartition reveal" style="transition-delay:0.2s">
+      <div class="bts-rep-item">
+        <div class="bts-rep-pct">60%</div>
+        <div class="bts-rep-title">Enseignements Technologiques</div>
+        <div class="bts-rep-desc">Administration systèmes et réseaux, développement logiciel, gestion des bases de données, initiation à la cybersécurité.</div>
+      </div>
+      <div class="bts-rep-item">
+        <div class="bts-rep-pct">40%</div>
+        <div class="bts-rep-title">Enseignements Généraux</div>
+        <div class="bts-rep-desc">Culture économique, juridique et managériale (CEJM), mathématiques, anglais technique et expression générale.</div>
+      </div>
+      <div class="bts-rep-item">
+        <div class="bts-rep-pct">13 sem.</div>
+        <div class="bts-rep-title">Immersion Professionnelle</div>
+        <div class="bts-rep-desc">6 semaines en 1ère année · 7 semaines en 2ème année, sous double tutelle enseignant / maître de stage.</div>
+      </div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="card-title reveal" style="transition-delay:0.25s; margin-bottom:16px;">// Les deux spécialisations</div>
+    <div class="bts-options reveal" style="transition-delay:0.3s">
+
+      <div class="bts-option-card active">
+        <div class="bts-option-name">Option SLAM</div>
+        <div class="bts-option-full">Solutions Logicielles et Applications Métiers</div>
+        <div class="bts-option-desc">Spécialisation dédiée à la conception et à la création d'outils numériques. Elle forme des professionnels capables de répondre aux besoins métiers des organisations.</div>
+        <div class="bts-option-tags">
+          <span class="skill-tag">Développement web</span>
+          <span class="skill-tag">Applications mobiles</span>
+          <span class="skill-tag">POO</span>
+          <span class="skill-tag">Bases de données</span>
+          <span class="skill-tag">Agile</span>
+        </div>
+        <div class="bts-option-metiers">
+          <strong>Métiers visés :</strong> Développeur d'applications, analyste programmeur, intégrateur, chargé d'études informatiques.
+        </div>
+      </div>
+
+      <div class="bts-option-card">
+        <div class="bts-option-name">Option SISR</div>
+        <div class="bts-option-full">Solutions d'Infrastructure, Systèmes et Réseaux</div>
+        <div class="bts-option-desc">Spécialisation axée sur la mise en place, la sécurisation et la maintenance des infrastructures informatiques d'une organisation.</div>
+        <div class="bts-option-tags">
+          <span class="skill-tag">Routage / Commutation</span>
+          <span class="skill-tag">Virtualisation</span>
+          <span class="skill-tag">Administration serveurs</span>
+          <span class="skill-tag">QoS</span>
+          <span class="skill-tag">Cybersécurité</span>
+        </div>
+        <div class="bts-option-metiers">
+          <strong>Métiers visés :</strong> Administrateur systèmes et réseaux, technicien support, consultant cloud.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="section-header reveal visible">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Projets &amp; Réalisations</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="projet-card" id="p1"><div class="projet-header"><div><div class="projet-num">Projet 01 · PPE3 · groupe de 3</div><div class="projet-title">Football Direct</div></div><span class="badge">En cours</span></div>
+<h4>De quoi s’agit-il ?</h4><p>Un annuaire du football (clubs, joueurs, saisons, statistiques, palmarès) développé avec Symfony et MySQL, en équipe et en démarche agile.</p>
+<h4>Exigences du sujet</h4><ul><li>MCD avec au moins 3 entités, une CIF (1,1) et une CIM (0,n ou 1,n).</li><li>Authentification avec deux rôles, validation des formulaires, suppressions confirmées.</li><li>Recherche, upload d’images, Bootstrap, base créée depuis Symfony, fixtures.</li><li>Cas d’utilisation, Kanban et GitHub, tests et documentation utilisateur.</li></ul>
+<div id="ppe-orga"><h4>Organisation de l’équipe</h4><ul><li><b>Moi (personne 1)</b> : Pays, Club, Saison, Évolution ; dépôt GitHub, MCD et layout Bootstrap.</li><li>Personne 2 : joueurs, postes, authentification, upload.</li><li>Personne 3 : palmarès, trophées, récompenses, Kanban, tests, documentation.</li></ul>
+<h4>Planning prévu</h4><ol start="0"><li>Lancement : environnement, MCD, cas d’utilisation, Kanban.</li><li>Entités, migrations, CRUD.</li><li>Validation, suppressions, upload, rôles.</li><li>Recherche, fixtures, interface.</li><li>Tests, documentation, présentation.</li></ol></div>
+<h4>Modèle conceptuel de données</h4><a href="assets/projets/mcd-football.png" target="_blank"><img class="mcd" src="assets/projets/mcd-football.png" alt="MCD du site de football"></a>
+<p>Les associations DF sont des CIF (côté 1,1) : par exemple, un club appartient à un seul pays. « Jouer_au_poste » est la CIM : un joueur a un ou plusieurs postes (1,n), un poste concerne zéro ou plusieurs joueurs (0,n).</p>
+<div id="ppe-maq"><h4>Maquette du projet</h4><p>Maquette interactive, distincte de l’application Symfony en cours de développement.</p><iframe class="maq" src="assets/projets/football-direct.html" title="Maquette Football Direct" loading="lazy"></iframe><p><a class="btn btn-outline" href="assets/projets/football-direct.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></p></div>
+<div id="ppe-docs"><h4>Documents</h4><p><b>Sujet PPE3</b><br><a class="btn btn-outline" href="assets/docs/PPE3_enonce.pdf" target="_blank" rel="noopener">Voir le PDF</a> <a class="btn btn-outline" href="assets/docs/PPE3_enonce.pdf" download>Télécharger</a></p><p><b>Ma fiche de mission (personne 1)</b><br><a class="btn btn-outline" href="assets/docs/PPE3_personne1.pdf" target="_blank" rel="noopener">Voir le PDF</a> <a class="btn btn-outline" href="assets/docs/PPE3_personne1.pdf" download>Télécharger</a></p><p><b>Fiche personne 2</b><br><a class="btn btn-outline" href="assets/docs/PPE3_personne2.pdf" target="_blank" rel="noopener">Voir le PDF</a> <a class="btn btn-outline" href="assets/docs/PPE3_personne2.pdf" download>Télécharger</a></p><p><b>Fiche personne 3</b><br><a class="btn btn-outline" href="assets/docs/PPE3_personne3.pdf" target="_blank" rel="noopener">Voir le PDF</a> <a class="btn btn-outline" href="assets/docs/PPE3_personne3.pdf" download>Télécharger</a></p></div></div>
+<div class="projet-card" id="p2"><div class="projet-header"><div><div class="projet-num">Projet 02 · personnel</div><div class="projet-title">Souffle Bubble</div></div><span class="badge">Jeu vidéo</span></div>
+<p>Un jeu de réflexion mobile : on gonfle des bulles en maintenant le doigt, on évite les obstacles et on les colle entre elles pour grimper dans l’océan. Un « Parfait » rend une bulle.</p>
+<p>Technologies : Canvas et JavaScript, sons générés par le code. Le concept, les règles et l’ambiance sont de moi ; l’IA (Claude et ChatGPT) m’a aidé à coder.</p><iframe class="maq" src="assets/projets/souffle-bubble.html" title="Présentation de Souffle Bubble" loading="lazy"></iframe><p><a class="btn btn-outline" href="assets/projets/souffle-bubble.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></p></div>
+<div class="projet-card" id="p-tp6"><div class="projet-num">En formation</div><div class="projet-title">TP6 Symfony 5 : artistes et albums</div><p>Front-end, CRUD, authentification et gestion des utilisateurs.</p><div id="tp6-git"><h4>Dépôt Git et modèle de données</h4><figure><a href="assets/tp6/depot-git.jpg" target="_blank"><img class="mcd" src="assets/tp6/depot-git.jpg" alt="Dépôt GitHub privé du TP6 : arborescence et 27 commits."></a><figcaption>Dépôt GitHub privé du TP6 : arborescence et 27 commits.</figcaption></figure><figure><a href="assets/tp6/mcd.jpg" target="_blank"><img class="mcd" src="assets/tp6/mcd.jpg" alt="MCD : artistes, albums, styles et morceaux."></a><figcaption>MCD : artistes, albums, styles et morceaux.</figcaption></figure></div><div id="tp6-code"><h4>Entité Artiste</h4><div class="code"><div class="codebar">src › Entity › Artiste.php</div><pre tabindex="0"><code><span class="ln"><span class="hk">&lt;?php</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="hk">namespace</span> <span class="ht">App</span>\<span class="ht">Entity</span>;</span>
+<span class="ln"></span>
+<span class="ln"><span class="hk">use</span> <span class="ht">App</span>\<span class="ht">Repository</span>\<span class="ht">ArtisteRepository</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Doctrine</span>\<span class="ht">Common</span>\<span class="ht">Collections</span>\<span class="ht">ArrayCollection</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Doctrine</span>\<span class="ht">Common</span>\<span class="ht">Collections</span>\<span class="ht">Collection</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Symfony</span>\<span class="ht">Component</span>\<span class="ht">Validator</span>\<span class="ht">Constraints</span> <span class="hk">as</span> <span class="ht">Assert</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Doctrine</span>\<span class="ht">DBAL</span>\<span class="ht">Types</span>\<span class="ht">Types</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Symfony</span>\<span class="ht">Bridge</span>\<span class="ht">Doctrine</span>\<span class="ht">Validator</span>\<span class="ht">Constraints</span>\<span class="ht">UniqueEntity</span>;</span>
+<span class="ln"><span class="hk">use</span> <span class="ht">Doctrine</span>\<span class="ht">ORM</span>\<span class="ht">Mapping</span> <span class="hk">as</span> <span class="ht">ORM</span>;</span>
+<span class="ln"></span>
+<span class="ln">#[<span class="ht">ORM</span>\<span class="ht">Entity</span>(repositoryClass: <span class="ht">ArtisteRepository</span>::<span class="hk">class</span>)]</span>
+<span class="ln">#[<span class="ht">UniqueEntity</span>(fields: [<span class="hs">'nom'</span>], message: <span class="hs">'Ce nom d\'artiste existe déjà.'</span>)]</span>
+<span class="ln"></span>
+<span class="ln"><span class="hk">class</span> <span class="ht">Artiste</span></span>
+<span class="ln">{</span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Id</span>]</span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">GeneratedValue</span>(strategy: <span class="hs">'IDENTITY'</span>)]</span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>]</span>
+<span class="ln">    <span class="hk">private</span> ?int <span class="hv">$id</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>(length: <span class="hn">255</span>)]</span>
+<span class="ln">    #[<span class="ht">Assert</span>\<span class="ht">NotBlank</span>(message: <span class="hs">'Le nom est obligatoire'</span>)]</span>
+<span class="ln">    <span class="hk">private</span> ?string <span class="hv">$nom</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>(type: <span class="ht">Types</span>::<span class="ht">TEXT</span>)]</span>
+<span class="ln">    #[<span class="ht">Assert</span>\<span class="ht">Length</span>(</span>
+<span class="ln">        min: <span class="hn">10</span>,</span>
+<span class="ln">        max: <span class="hn">15</span>,</span>
+<span class="ln">        minMessage: <span class="hs">'La description doit contenir au moins {{ limit }} caractères.'</span>,</span>
+<span class="ln">        maxMessage: <span class="hs">'La description ne peut pas dépasser {{ limit }} caractères.'</span></span>
+<span class="ln">    )]</span>
+<span class="ln">    <span class="hk">private</span> ?string <span class="hv">$description</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>(length: <span class="hn">255</span>, nullable: <span class="hk">true</span>)]</span>
+<span class="ln">    <span class="hk">private</span> ?string <span class="hv">$site</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>(length: <span class="hn">255</span>, nullable: <span class="hk">true</span>)]</span>
+<span class="ln">    <span class="hk">private</span> ?string <span class="hv">$image</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">Column</span>(length: <span class="hn">255</span>)]</span>
+<span class="ln">    <span class="hk">private</span> ?string <span class="hv">$type</span> = <span class="hk">null</span>;</span>
+<span class="ln"></span>
+<span class="ln">    #[<span class="ht">ORM</span>\<span class="ht">OneToMany</span>(mappedBy: <span class="hs">'artiste'</span>, targetEntity: <span class="ht">Album</span>::<span class="hk">class</span>)]</span>
+<span class="ln">    <span class="hk">private</span> <span class="ht">Collection</span> <span class="hv">$albums</span>;</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">__construct</span>()</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;albums = <span class="hk">new</span> <span class="ht">ArrayCollection</span>();</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getId</span>(): ?int</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;id;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setId</span>(int <span class="hv">$id</span>): <span class="hk">self</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;id = <span class="hv">$id</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getNom</span>(): ?string</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;nom;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setNom</span>(string <span class="hv">$nom</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;nom = <span class="hv">$nom</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getDescription</span>(): ?string</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;description;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setDescription</span>(string <span class="hv">$description</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;description = <span class="hv">$description</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getSite</span>(): ?string</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;site;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setSite</span>(?string <span class="hv">$site</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;site = <span class="hv">$site</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getImage</span>(): ?string</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;image;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setImage</span>(?string <span class="hv">$image</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;image = <span class="hv">$image</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getType</span>(): ?string</span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;type;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">setType</span>(string <span class="hv">$type</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hv">$this</span>-&gt;type = <span class="hv">$type</span>;</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hc">/**</span></span>
+<span class="ln"><span class="hc">     * @return Collection&lt;int, Album&gt;</span></span>
+<span class="ln"><span class="hc">     */</span></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">getAlbums</span>(): <span class="ht">Collection</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>-&gt;albums;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">addAlbum</span>(<span class="ht">Album</span> <span class="hv">$album</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">if</span> (!<span class="hv">$this</span>-&gt;albums-&gt;<span class="hf">contains</span>(<span class="hv">$album</span>)) {</span>
+<span class="ln">            <span class="hv">$this</span>-&gt;albums-&gt;<span class="hf">add</span>(<span class="hv">$album</span>);</span>
+<span class="ln">            <span class="hv">$album</span>-&gt;<span class="hf">setArtiste</span>(<span class="hv">$this</span>);</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln">    <span class="hk">public</span> <span class="hk">function</span> <span class="hf">removeAlbum</span>(<span class="ht">Album</span> <span class="hv">$album</span>): <span class="hk">static</span></span>
+<span class="ln">    {</span>
+<span class="ln">        <span class="hk">if</span> (<span class="hv">$this</span>-&gt;albums-&gt;<span class="hf">removeElement</span>(<span class="hv">$album</span>)) {</span>
+<span class="ln">            <span class="hc">// set the owning side to null (unless already changed)</span></span>
+<span class="ln">            <span class="hk">if</span> (<span class="hv">$album</span>-&gt;<span class="hf">getArtiste</span>() === <span class="hv">$this</span>) {</span>
+<span class="ln">                <span class="hv">$album</span>-&gt;<span class="hf">setArtiste</span>(<span class="hk">null</span>);</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln"></span>
+<span class="ln">        <span class="hk">return</span> <span class="hv">$this</span>;</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+</code></pre></div></div><div id="tp6-app"><h4>Application</h4><figure><a href="assets/tp6/liste-artistes.jpg" target="_blank"><img class="mcd" src="assets/tp6/liste-artistes.jpg" alt="Liste des artistes (données fictives) avec le nombre d’albums."></a><figcaption>Liste des artistes (données fictives) avec le nombre d’albums.</figcaption></figure><figure><a href="assets/tp6/formulaire-album.jpg" target="_blank"><img class="mcd" src="assets/tp6/formulaire-album.jpg" alt="Formulaire d’ajout d’un album : contrôle de l’année obligatoire."></a><figcaption>Formulaire d’ajout d’un album : contrôle de l’année obligatoire.</figcaption></figure></div><div id="tp6-cr"><h4>Compte rendu</h4><p><b>1. Besoin</b></p><ul><li>Développer en Symfony une application web (M@ Musique) pour gérer des artistes, leurs albums et les styles musicaux.</li></ul><p><b>2. Environnement</b></p><ul><li>Symfony 5.4, PHP 8.2, Doctrine (entités et migrations), Twig, dépôt GitHub.</li></ul><p><b>3. Grandes étapes du TP</b></p><ul><li>Front-end des artistes, des styles et des albums.</li><li>CRUD des artistes, des styles et des albums.</li><li>Amélioration de l’interface, performance et pagination.</li><li>Authentification et gestion des utilisateurs.</li><li>Upload d’images, requêtes avancées (QueryBuilder), services, événements et commentaires.</li></ul><p><b>4. Difficultés rencontrées</b></p><ul><li>Connexion par e-mail : impossible à utiliser, car MailHog (l’outil qui intercepte les e-mails en développement) ne fonctionnait pas.</li><li>Relations entre entités : il a fallu bien distinguer la relation artiste–album de la relation plusieurs à plusieurs entre albums et styles.</li><li>Validation des formulaires : un champ vide, comme l’année, devait afficher un message clair au lieu de provoquer une erreur.</li><li>Performances : la liste des artistes chargeait beaucoup de données, d’où le travail sur les requêtes et la pagination.</li></ul><p><b>5. Tests</b></p><div class="e5wrap"><table class="e5t"><tr><td>Action</td><td>Résultat attendu</td><td>Résultat obtenu</td></tr><tr><td>Ajouter un album sans année</td><td>Message d’erreur</td><td>« Veuillez saisir une année »</td></tr><tr><td>Afficher la liste des artistes</td><td>Artistes et nombre d’albums</td><td>Liste affichée</td></tr></table></div><p><a class="btn btn-outline" href="assets/docs/TP6_compte_rendu.pdf" target="_blank" rel="noopener">Voir le compte rendu</a> <a class="btn btn-outline" href="assets/docs/TP6_compte_rendu.pdf" download>Télécharger</a></p></div></div><div class="projet-card" id="p-presence"><div class="projet-num">Présence en ligne</div><div class="projet-title">@lehackdunet et NetHack Secrets</div><p>Contenus cybersécurité et OSINT (TikTok, Instagram). <span class="tbcx">Preuves à ajouter : statistiques des comptes, calendrier éditorial.</span></p></div>
+
+    <div class="card reveal visible" id="e5"><div class="card-title">Tableau de synthèse E5</div><p>Touchez un intitulé pour ouvrir la réalisation, ou une coche pour ouvrir la preuve.</p><div class="e5wrap"><table class="e5t"><tr><th>Réalisation</th><th>Période</th><th>Gérer le patrimoine</th><th>Incidents et assistance</th><th>Présence en ligne</th><th>Mode projet</th><th>Service aux utilisateurs</th><th>Développement pro.</th></tr><tr><th colspan="8">En cours de formation</th></tr><tr><td><a class="go" href="#p-tp6" data-why="TP6 Symfony 5 : artistes et albums">TP6 Symfony 5 : artistes et albums</a></td><td>dès 14/09/26</td><td><a class="ck" href="#tp6-git" data-why="Gérer le patrimoine : Code versionné sous Git et MCD." aria-label="Preuve : TP6 Symfony 5 : artistes et albums, Gérer le patrimoine">✔</a></td><td><a class="ck" href="#tp6-app" data-why="Incidents et assistance : Évolution d’une application : CRUD, authentification, utilisateurs." aria-label="Preuve : TP6 Symfony 5 : artistes et albums, Incidents et assistance">✔</a></td><td></td><td></td><td></td><td></td></tr><tr><td><a class="go" href="#p1" data-why="PPE 3 : lancement du projet">PPE 3 : lancement du projet</a></td><td>dès 20/11/26</td><td><a class="ck" href="#ppe-docs" data-why="Gérer le patrimoine : Dépôt GitHub, branches, MCD : ressources du projet organisées." aria-label="Preuve : PPE 3 : lancement du projet, Gérer le patrimoine">✔</a></td><td></td><td></td><td><a class="ck" href="#ppe-orga" data-why="Mode projet : Méthode agile : sprints, Kanban, répartition des rôles." aria-label="Preuve : PPE 3 : lancement du projet, Mode projet">✔</a></td><td></td><td></td></tr><tr><td><a class="go" href="#ppe-maq" data-why="PPE 3 : Clubs, Saisons, Évolution">PPE 3 : Clubs, Saisons, Évolution</a></td><td>dès 20/11/26</td><td></td><td></td><td><a class="ck" href="#ppe-maq" data-why="Présence en ligne : Participation à un site web qui exploite des données (Symfony, MySQL)." aria-label="Preuve : PPE 3 : Clubs, Saisons, Évolution, Présence en ligne">✔</a></td><td></td><td></td><td></td></tr><tr><td><a class="go" href="#p-presence" data-why="@lehackdunet et NetHack Secrets">@lehackdunet et NetHack Secrets</a></td><td>en cours</td><td></td><td></td><td><a class="ck" href="#p-presence" data-why="Présence en ligne : Contenus cybersécurité et OSINT sur TikTok et Instagram." aria-label="Preuve : @lehackdunet et NetHack Secrets, Présence en ligne">✔</a></td><td></td><td></td><td></td></tr><tr><td><a class="go" href="#veille" data-why="Veille, portfolio, projet professionnel">Veille, portfolio, projet professionnel</a></td><td>en cours</td><td></td><td></td><td></td><td></td><td></td><td><a class="ck" href="#veille" data-why="Développement pro. : Veille organisée, portfolio, CV et recherche de stage." aria-label="Preuve : Veille, portfolio, projet professionnel, Développement pro.">✔</a></td></tr><tr><th colspan="8">En milieu professionnel, 1ère année</th></tr><tr><td><a class="go" href="#s-inc" data-why="Support et interventions réseau, DIT">Support et interventions réseau, DIT</a></td><td>25/05 – 03/07/26</td><td></td><td><a class="ck" href="#s-inc" data-why="Incidents et assistance : Demandes d’assistance et incidents : téléphonie, imprimantes, Wi-Fi." aria-label="Preuve : Support et interventions réseau, DIT, Incidents et assistance">✔</a></td><td></td><td></td><td></td><td></td></tr><tr><td><a class="go" href="#m-mast" data-why="Déploiement de postes et inventaire">Déploiement de postes et inventaire</a></td><td>25/05 – 03/07/26</td><td><a class="ck" href="#m-inv" data-why="Gérer le patrimoine : Tableau de suivi et inventaire du parc." aria-label="Preuve : Déploiement de postes et inventaire, Gérer le patrimoine">✔</a></td><td></td><td></td><td></td><td><a class="ck" href="#m-mast" data-why="Service aux utilisateurs : Préparation et déploiement de postes pour les agents." aria-label="Preuve : Déploiement de postes et inventaire, Service aux utilisateurs">✔</a></td><td></td></tr><tr><td><a class="go" href="#s-rgpd" data-why="Certification RGPD">Certification RGPD</a></td><td>25/05 – 03/07/26</td><td><a class="ck" href="#s-rgpd" data-why="Gérer le patrimoine : Règles d’utilisation des ressources numériques." aria-label="Preuve : Certification RGPD, Gérer le patrimoine">✔</a></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><p><a class="btn btn-outline" href="assets/docs/Tableau_synthese_E5.pdf" target="_blank" rel="noopener">Voir le PDF officiel</a> <a class="btn btn-outline" href="assets/docs/Tableau_synthese_E5.pdf" download>Télécharger</a></p><div hidden>
+      <div class="card-title">Tableau de synthèse E5</div>
+      <div class="cv-block" id="e5Block" onclick="document.getElementById(&#39;e5-input&#39;).click()" style="padding:28px;">
+        <div class="cv-icon">📊</div>
+        <p>Tableau de synthèse E5 (format PDF)<br><span style="font-size:0.75rem;">À uploader dès qu'il est prêt</span></p>
+        <button class="btn btn-outline" style="font-size:0.75rem; padding:10px 20px;">Ajouter le tableau E5</button>
+      </div>
+      <a id="e5Link" href="#" download="" style="display:none; margin-top:14px; color:var(--neon); font-size:0.82rem; text-decoration:none;">⬇ Télécharger le tableau E5</a>
+      <input type="file" id="e5-input" accept=".pdf" style="display:none;">
+    </div></div>
+  </section>
+
+  <!-- STAGES -->
+  <section id="stages">
+    <div class="section-header reveal visible">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Stages</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="stage-card reveal visible" id="stage1" style="transition-delay:0.1s"><div class="projet-header"><div><div class="projet-num">Stage 1ère année</div><div class="projet-title">DIT Paris Île-de-France · antenne de Versailles (ministère de la Justice)</div></div><span class="badge">25 mai – 3 juillet 2026</span></div><p class="projet-placeholder" style="margin-top:12px;">Stage de six semaines au support et aux interventions : masterisation et installation de postes, incidents de téléphonie, d’impression et de Wi-Fi, audit des VLAN, découverte des baies de brassage. <span class="badge">Facultatif · Éval. 1</span></p><p class="legend">Légende : <span class="st r">Réalisé</span><span class="st b">Participé, avec les techniciens</span><span class="st o">Observé / expliqué</span><span class="st t">Théorie ajoutée</span></p></div><div class="stage-body"><nav class="stage-nav" aria-label="Rubriques du stage"><a href="#s-dit" data-go="s-dit">DIT</a><a href="#s-env" data-go="s-env">Outils</a><a href="#s-assist" data-go="s-assist">ASSIST</a><a href="#s-mast" data-go="s-mast">Masterisation</a><a href="#s-install" data-go="s-install">Installation</a><a href="#s-inc" data-go="s-inc">Incidents</a><a href="#s-res" data-go="s-res">Réseau</a><a href="#s-bkp" data-go="s-bkp">Sauvegardes</a><a href="#s-rgpd" data-go="s-rgpd">RGPD</a><a href="#s-chrono" data-go="s-chrono">Chronologie</a><a href="#s-comp" data-go="s-comp">Compétences</a></nav><div class="sub" id="s-dit"><h3>Découverte de la DIT et de l’antenne de Versailles</h3><p>Le stage s’est déroulé du <b>25 mai au 3 juillet 2026</b> au <b>ministère de la Justice</b>, Secrétariat général, au sein du <b>Département informatique et télécommunications (DIT) Paris Île-de-France</b>, dans l’<b>antenne de Versailles</b> (domaine <b>Support et Interventions</b>). Le travail se faisait en présentiel, en binôme avec les techniciens de l’antenne, avec une autonomie qui a progressé au fil des semaines.</p><div class="two"><div><h4>Rôle du service</h4><ul><li><b>Assistance aux utilisateurs</b> et traitement des demandes</li><li><b>Maintien en condition opérationnelle et de sécurité</b> des équipements réseau et systèmes, à distance ou sur site</li><li><b>Déploiements numériques</b>, ponctuellement par délégation d’autres domaines du DIT</li><li>Gestion des tickets de l’outil <b>ASSIST</b></li></ul></div><div><h4>Périmètre <small>(selon les documents de présentation du service)</small></h4><ul><li>Environ <b>5 200 agents</b> sur <b>94 sites</b></li><li>4 départements : Eure-et-Loir, Yvelines, Hauts-de-Seine, Val-d’Oise</li><li>Établissements des Services judiciaires, de la Protection judiciaire de la jeunesse et de l’Administration pénitentiaire : tribunaux, cour d’appel, maisons d’arrêt…</li><li>Antenne de Versailles : 7 équivalents temps plein ; DIT Île-de-France : 42 ETP + 22 prestataires</li><li>3 079 tickets traités en 2025 (1 525 incidents, 1 564 demandes)</li></ul></div></div><p class="warn">Ces chiffres sont repris des documents de présentation du service. Ce ne sont pas des statistiques actuelles que j’ai vérifiées.</p><div class="gal" id="g1"><h4>Galerie 1 · Organisation du DIT</h4><div class="grid"><figure data-gal="g1" data-t="Périmètre et organisation de l’antenne" data-d="Répartition des sites par département ministériel (DSJ, DPJJ, DAP) et territoire d’action sur quatre départements. Schéma de synthèse, non officiel." data-s="Comprendre l’organisation d’un service informatique" data-m="s-dit"><img loading="lazy" src="assets/stage/organisation/perimetre-antenne-versailles.jpg" alt="Périmètre et organisation de l’antenne"><figcaption>Schéma de synthèse du périmètre de l’antenne, réalisé à partir de la présentation du service (nom du tuteur masqué).</figcaption></figure><figure data-gal="g1" data-t="Cycle d’une intervention support" data-d="Enchaînement simplifié ASSIST puis préparation, intervention sur site, suivi et clôture. Schéma de synthèse : à rapprocher de la pratique observée." data-s="Répondre aux incidents et aux demandes" data-m="s-assist"><img loading="lazy" src="assets/stage/organisation/cycle-intervention-support.jpg" alt="Cycle d’une intervention support"><figcaption>Schéma de synthèse du cycle d’une intervention : prise en compte, diagnostic, intervention, suivi.</figcaption></figure><figure data-gal="g1" data-t="Diagnostic réseau et matériel (cas générique)" data-d="Cas générique : constat, diagnostic (relevé des ports, adresse MAC, adressage IP), puis re-brassage vers le bon VLAN. Les numéros de VLAN sont illustratifs." data-s="Diagnostic réseau, VLAN, brassage" data-m="m-vlan"><img loading="lazy" src="assets/stage/organisation/schema-diagnostic-reseau-materiel.jpg" alt="Diagnostic réseau et matériel (cas générique)"><figcaption>Schéma pédagogique anonymisé : équipement hors zone et saturation d’un VLAN utilisateurs.</figcaption></figure></div></div></div><div class="sub" id="s-env"><h3>Environnement informatique et outils</h3><p>Les outils ci-dessous ne sont pas listés pour faire une liste de sigles : chacun est rattaché à son usage dans le service. Le dernier critère précise mon niveau de contact réel (utilisé, présenté ou découvert). <span class="pense">Les mentions <span class="tbc">à confirmer</span> sont des points que je dois vérifier avant l’oral.</span></p><div class="scroll"><table class="tools"><thead><tr><th>Outil</th><th>Rôle</th><th>Contexte dans le stage</th><th>Mon niveau de contact</th></tr></thead><tbody><tr class="tool-item"><td><b>Cisco Jabber</b></td><td>Messagerie instantanée et téléphonie logicielle</td><td>Communication entre techniciens et avec les utilisateurs</td><td>Utilisé</td></tr><tr class="tool-item"><td><b>Outlook</b></td><td>Messagerie professionnelle</td><td>Échanges avec les utilisateurs et l’équipe</td><td>Utilisé</td></tr><tr class="tool-item"><td><b>ASSIST</b></td><td>Gestion des demandes et incidents (ticketing)</td><td>Suivi des interventions ; remplace TID</td><td>Présenté, interface consultée<span class="tbc" title="Information à vérifier avant l’oral">création de tickets : à préciser</span></td></tr><tr class="tool-item"><td><b>TID</b></td><td>Ancien outil de ticketing</td><td>Présenté le premier jour comme outil remplacé par ASSIST</td><td>Présenté</td></tr><tr class="tool-item"><td><b>MECM</b></td><td>Gestion et déploiement des postes (Microsoft Endpoint Configuration Manager)</td><td>Centre logiciel des postes ; « console MECM » citée dans mes notes de masterisation</td><td>Utilisé en contexte de déploiement<span class="tbc" title="Information à vérifier avant l’oral">opérations réalisées : à préciser</span></td></tr><tr class="tool-item"><td><b>DHCP</b></td><td>Attribution automatique des adresses IP</td><td>Vérification des plages (étendues) pendant l’audit VLAN</td><td>Consulté, vérification réalisée</td></tr><tr class="tool-item"><td><b>Veeam Backup</b></td><td>Sauvegarde et restauration</td><td>Découvert pendant le stage (voir rubrique dédiée)</td><td>Découvert<span class="tbc" title="Information à vérifier avant l’oral">observé ou manipulé ?</span></td></tr><tr class="tool-item"><td><b>Active Directory</b></td><td>Annuaire : comptes, groupes, équipements</td><td>Environnement de gestion des comptes et des postes</td><td><span class="tbc" title="Information à vérifier avant l’oral">usage à confirmer</span></td></tr><tr class="tool-item"><td><b>PMAD</b></td><td>Prise en main à distance</td><td>Intervention à distance sur les postes</td><td><span class="tbc" title="Information à vérifier avant l’oral">contexte à préciser</span></td></tr><tr class="tool-item"><td><b>Uniflow</b></td><td>Gestion de l’impression</td><td>Environnement d’impression</td><td><span class="tbc" title="Information à vérifier avant l’oral">contexte à préciser</span></td></tr><tr class="tool-item"><td><b>DNS · RDS</b></td><td>Résolution de noms · services Bureau à distance</td><td>Services de l’infrastructure rencontrés</td><td><span class="tbc" title="Information à vérifier avant l’oral">niveau de contact à préciser</span></td></tr><tr class="tool-item"><td><b>RIE · Extranet RIE</b></td><td>Réseau interministériel de l’État</td><td>Réseau sécurisé reliant les administrations. L’accès « Extranet RIE » est cité dans mes notes</td><td><span class="tbc" title="Information à vérifier avant l’oral">usage à documenter</span></td></tr><tr class="tool-item"><td><b>NBS</b></td><td>Terme relevé dans mes notes (« NBS config »)</td><td>Cité à propos de la masterisation</td><td><span class="tbc" title="Information à vérifier avant l’oral">signification non vérifiée : je ne l’explique pas</span></td></tr></tbody></table></div><div class="sub2" id="s-assist"><h3>Gestion des tickets : de TID à ASSIST</h3><aside class="notion"><b>Ticketing</b> <span class="st t">Théorie ajoutée</span><p>Un outil de ticketing enregistre chaque sollicitation sous forme de <b>ticket</b>, l’affecte à une personne ou un groupe, trace son traitement et conserve un <b>historique</b> des interventions. Un <b>incident</b> est une perturbation d’un service qui fonctionnait. Une <b>demande de service</b> est une demande de prestation prévue (installer un poste, créer un accès). L’interface d’ASSIST sépare d’ailleurs « Incidents » et « Demandes de service » dans son menu.</p></aside><p>D’après la présentation du service, un ticket ASSIST est créé après chaque intervention lorsqu’il n’a pas pu l’être en amont (appel téléphonique, demande orale), et l’affectation suit des matrices de responsabilités entre le Secrétariat général et les directions métier. Les niveaux de priorité P0, P1 et P2 sont cités dans les indicateurs du service. TID a été remplacé par ASSIST ; il m’a été présenté le 26 mai.</p><p><b>Champs d’un ticket, tels que je les ai relevés :</b> <code>Numéro</code> · <code>Destination</code> · <code>Demandeur</code> · <code>Bénéficiaire</code> · <code>Localisation</code> · <code>Intervenant</code> · <code>Groupe</code> · <code>Titre</code> · <code>Sujet</code> · <code>Priorité</code> · <code>Statut</code> · <code>Responsable</code>. Leur rôle exact dans l’application ne m’a pas été détaillé et je ne décris donc pas de règle de fonctionnement. <span class="tbc" title="Information à vérifier avant l’oral">capture d’un formulaire de ticket à ajouter</span></p><div class="sub2"><h4>Communication professionnelle</h4><p><b>Cisco Jabber</b> sert à joindre un collègue ou un utilisateur et à se coordonner rapidement pendant une intervention ; <b>Outlook</b> sert aux échanges écrits et à la traçabilité.</p></div><div class="gal" id="g6"><h4>Galerie 6 · Applications et communication</h4><div class="grid"><figure data-gal="g6" data-t="Portail ASSIST : accueil" data-d="Menu latéral (favoris, actions, mes données), zone d’information et suivi des évolutions de l’outil." data-s="Utiliser un outil de ticketing" data-m="s-assist"><img loading="lazy" src="assets/stage/applications/assist-portail-accueil.jpg" alt="Portail ASSIST : accueil"><figcaption>Page d’accueil du portail ASSIST (nom d’utilisateur et annonces internes masqués).</figcaption></figure><figure data-gal="g6" data-t="ASSIST : incidents et demandes de service" data-d="Illustre la séparation incident / demande de service dans l’outil." data-s="Distinguer incident et demande" data-m="s-assist"><img loading="lazy" src="assets/stage/applications/assist-menu-incidents-demandes.jpg" alt="ASSIST : incidents et demandes de service"><figcaption>Menu d’ASSIST : sections Incidents, Demandes de service et Service Operation.</figcaption></figure><figure class="vid"><video controls preload="metadata" playsinline muted loop><source src="assets/stage/applications/assist-navigation-menu.mp4" type="video/mp4"></video><figcaption>Parcours du menu ASSIST (vidéo rognée sur le menu, sans son, adresse et session masquées).</figcaption></figure><figure data-gal="g6" data-t="Cisco Jabber" data-d="Outil de communication du service." data-s="Communiquer avec les utilisateurs" data-m="s-env"><img loading="lazy" src="assets/stage/applications/cisco-jabber-accueil.jpg" alt="Cisco Jabber"><figcaption>Fenêtre d’accueil de Cisco Jabber : contacts, conversations, appels, réunions.</figcaption></figure><figure data-gal="g6" data-t="Centre logiciel (MECM)" data-d="Interface cliente de la gestion de déploiement : applications, mises à jour, systèmes d’exploitation, état de l’installation." data-s="Déploiement et gestion des postes" data-m="m-mast"><img loading="lazy" src="assets/stage/applications/centre-logiciel-mecm.jpg" alt="Centre logiciel (MECM)"><figcaption>Catalogue d’applications installables depuis le Centre logiciel d’un poste.</figcaption></figure></div></div></div></div><div class="sub" id="s-mast"><h3>Préparation, masterisation et déploiement des postes utilisateurs</h3><p>La <b>masterisation</b> consiste à installer sur un poste une image standard du système et des logiciels de l’administration pour qu’il soit identique aux autres et prêt à être remis à un utilisateur. J’ai participé à la préparation de plusieurs portables, des <b>Dell</b> (Latitude 5320 et 5330 sur mes captures) et des <b>Lenovo</b>.</p><article class="fiche reveal visible" id="m-mast"><header><h3>Masterisation de postes</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>Antenne de Versailles, atelier du service. Mercredi 27 mai, puis 17, 18, 19, 23 (poste Lenovo) et 26 juin, et 3 juillet. Le 18 juin, un portable a été récupéré à la maison d’arrêt de Versailles pour être masterisé.</dd><dt>Besoin</dt><dd>Fournir aux agents des postes préparés, conformes et prêts à l’emploi.</dd><dt>Objectif</dt><dd>Disposer d’un poste déployé et vérifié.</dd><dt>Matériel et outils</dt><dd>Portables Dell et Lenovo, BIOS/UEFI, démarrage réseau, environnement de déploiement ; console MECM citée dans mes notes.</dd><dt>Déroulement</dt><dd><ol><li>Préparation du poste.</li><li>Accès au BIOS/UEFI.</li><li>Vérification des paramètres de démarrage (<i>Boot Configuration</i>).</li><li>Configuration des paramètres nécessaires à la procédure.</li><li>Préparation du démarrage réseau lorsque nécessaire (<i>Network Stack</i> IPv4 activé).</li><li>Lancement de la procédure de déploiement.</li><li>Installation de l’environnement.</li><li>Vérifications après déploiement.</li></ol><p class="warn">Ces étapes sont celles de mes notes, pas une procédure universelle. Le détail de chaque étape reste à compléter. <span class="tbc" title="Information à vérifier avant l’oral">étapes 4 et 7 à préciser</span></p></dd><dt>Diagnostic</dt><dd>Sans objet pour cette mission : c’est une procédure de préparation.</dd><dt>Réalisation personnelle</dt><dd>Préparation et suivi de la masterisation de plusieurs postes. <span class="tbc" title="Information à vérifier avant l’oral">part exacte faite seul(e) à préciser</span></dd><dt>Accompagnement</dt><dd>Réalisé avec les techniciens de l’antenne, qui fournissaient la procédure et les consignes.</dd><dt>Résultat</dt><dd>Plusieurs postes masterisés pendant le stage ; la vidéo montre une série de portables en cours de déploiement.</dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Gérer le patrimoine informatique</b> <span class="lv b">Avec accompagnement</span> — préparation et déploiement de postes du parc</li><li><b>Mettre à disposition un service informatique</b> <span class="lv b">Avec accompagnement</span> — mise à disposition de postes aux utilisateurs</li></ul></dd></dl><p class="ill">Galerie 2 ci-dessous · <a href="#g2" data-go="g2">voir la galerie</a></p></article><aside class="notion"><b>BIOS/UEFI et sécurité</b> <span class="st t">Théorie ajoutée</span><p>Le BIOS/UEFI est le micrologiciel qui démarre la machine. Le menu <i>Boot Configuration</i> règle l’ordre de démarrage. Activer le <i>Network Stack</i> permet un démarrage via le réseau, en général pour le déploiement. <b>Secure Boot</b> vérifie la signature de ce qui démarre : dans la procédure que j’ai observée, il était désactivé. Ce n’est pas une recommandation générale. Toute modification d’un paramètre de sécurité dépend de la procédure de déploiement et des consignes du service.</p><p>Le terme <b>Clear</b> de mes notes correspond probablement à l’option <i>Clear Log</i> du menu <i>System Logs</i> visible sur mes captures (<i>Keep Log</i> est sélectionné). <span class="tbc" title="Information à vérifier avant l’oral">signification à confirmer</span> « NBS config » : <span class="tbc" title="Information à vérifier avant l’oral">terme non expliqué à ce stade</span></p></aside><div class="gal" id="g2"><h4>Galerie 2 · Postes informatiques et masterisation</h4><div class="grid"><figure class="vid"><video controls preload="metadata" playsinline muted loop poster="assets/stage/masterisation/masterisation-postes-dell-apercu.jpg"><source src="assets/stage/masterisation/masterisation-postes-dell.mp4" type="video/mp4"></video><figcaption>Vidéo (4 s, sans son) : plusieurs portables Dell en cours de déploiement, avec des fenêtres de progression d’installation à l’écran.</figcaption></figure><figure data-gal="g2" data-t="BIOS Dell Latitude 5320" data-d="Menu latéral (Boot Configuration, Security, System Logs…). Option « Keep Log » sélectionnée." data-s="Configuration du firmware" data-m="m-mast"><img loading="lazy" src="assets/stage/masterisation/bios-dell-latitude-5320-system-logs.jpg" alt="BIOS Dell Latitude 5320"><figcaption>Capture du BIOS Setup : menu System Logs, journal d’événements.</figcaption></figure><figure data-gal="g2" data-t="BIOS Dell Latitude 5330" data-d="Même menu sur un autre modèle ; journaux BIOS et thermiques." data-s="Configuration du firmware" data-m="m-mast"><img loading="lazy" src="assets/stage/masterisation/bios-dell-latitude-5330-system-logs.jpg" alt="BIOS Dell Latitude 5330"><figcaption>Capture du BIOS Setup d’un Latitude 5330 : System Logs.</figcaption></figure></div></div></div><div class="sub" id="s-install"><h3>Installation et mise en place des postes utilisateurs</h3><article class="fiche reveal visible" id="m-install"><header><h3>Installation et déploiement de postes</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>Vendredi 29 mai : dépôt de postes et installation d’un écran sur une station d’accueil au tribunal judiciaire de Versailles. J’ai aussi participé au dépôt et à l’installation de postes sur d’autres sites.</dd><dt>Besoin</dt><dd>Un agent doit disposer d’un poste de travail complet et fonctionnel.</dd><dt>Objectif</dt><dd>Poste installé, affichage et périphériques opérationnels.</dd><dt>Matériel et outils</dt><dd>Portable Dell, écrans (dont Acer), double écran, station d’accueil Dell, téléphone Alcatel, souris Lenovo, chargeur Dell.</dd><dt>Déroulement</dt><dd><ol><li>Mise en place du matériel.</li><li>Installation des écrans.</li><li>Raccordement à la station d’accueil.</li><li>Connexion des périphériques.</li><li>Vérification de l’affichage et du fonctionnement.</li></ol></dd><dt>Réalisation personnelle</dt><dd>Installation de postes et périphériques. <span class="tbc" title="Information à vérifier avant l’oral">part réalisée seul(e) à préciser</span></dd><dt>Accompagnement</dt><dd>Avec les techniciens du service.</dd><dt>Résultat</dt><dd>Postes installés ; je n’ai pas de relevé chiffré du nombre de postes.</dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Mettre à disposition un service informatique</b> <span class="lv b">Avec accompagnement</span> — postes prêts à l’emploi pour les utilisateurs</li><li><b>Gérer le patrimoine informatique</b> <span class="lv b">Avec accompagnement</span> — suivi des équipements du parc</li></ul></dd></dl><p class="ill">Galerie 3 ci-dessous</p></article><aside class="notion"><b>Station d’accueil</b> <span class="st t">Théorie ajoutée</span><p>Une station d’accueil (<i>docking station</i>) relie le portable à un seul câble vers les écrans, le clavier, la souris et le réseau. Elle centralise les connexions et rend l’installation d’un poste plus rapide.</p></aside><div class="gal" id="g3"><h4>Galerie 3 · Installation des équipements</h4><div class="grid"><figure data-gal="g3" data-t="Poste en cours d’installation" data-d="Plusieurs écrans montés sur supports, station d’accueil Dell et câbles à raccorder." data-s="Installation d’un poste de travail" data-m="m-install"><img loading="lazy" src="assets/stage/postes/poste-double-ecran-station-accueil-dell.jpg" alt="Poste en cours d’installation"><figcaption>Poste de travail en cours d’installation : écrans, station d’accueil Dell et câbles encore emballés.</figcaption></figure></div></div></div><div class="sub" id="s-inc"><h3>Assistance aux utilisateurs et résolution d’incidents</h3><p>Une fiche par situation. Je n’indique la cause d’un incident que lorsqu’elle est documentée.</p><article class="fiche reveal visible" id="m-tel"><header><h3>Incidents de téléphonie</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>29 mai, tribunal judiciaire de Versailles : un téléphone ne sonnait pas. 3 juin, Vanves : problème de téléphonie. 19 juin, cour d’appel de Versailles : brassage de test pour trouver l’origine du problème.</dd><dt>Besoin</dt><dd>Rétablir un service de téléphonie fonctionnel pour les agents.</dd><dt>Objectif</dt><dd>Téléphone joignable et opérationnel.</dd><dt>Matériel et outils</dt><dd>Baie de brassage, câbles, téléphone (Alcatel pour les postes installés).</dd><dt>Diagnostic</dt><dd>Vérification des connexions physiques et du cheminement réseau entre le poste, la prise, le panneau de brassage et le commutateur ; essais de brassage pour isoler la partie en cause.</dd><dt>Réalisation personnelle</dt><dd>Participation aux vérifications et aux essais. <span class="tbc" title="Information à vérifier avant l’oral">actions personnelles à préciser</span></dd><dt>Accompagnement</dt><dd>Interventions menées avec un technicien.</dd><dt>Résultat</dt><dd>Cause exacte et résultat non documentés dans mon journal pour chaque incident. <span class="tbc" title="Information à vérifier avant l’oral">à compléter</span></dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Répondre aux incidents et assister les utilisateurs</b> <span class="lv b">Avec accompagnement</span> — diagnostic par vérification des couches physique et réseau</li></ul></dd></dl><p class="ill">Pas de média dédié disponible. <span class="tbc" title="Information à vérifier avant l’oral">photos à ajouter</span></p></article><article class="fiche reveal visible" id="m-imp"><header><h3>Imprimante / scanner et adressage IP</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>5 juin, direction départementale de la protection judiciaire de la jeunesse de Versailles.</dd><dt>Besoin</dt><dd>Le périphérique ne communiquait pas correctement sur le réseau.</dd><dt>Objectif</dt><dd>Périphérique rattaché au bon réseau et joignable.</dd><dt>Matériel et outils</dt><dd>Baie de brassage, câble réseau, invite de commandes (ping).</dd><dt>Déroulement</dt><dd><ol><li>Brassage du périphérique.</li><li>Modification de son adresse IP.</li><li>Test de joignabilité.</li></ol></dd><dt>Diagnostic</dt><dd>Le problème venait de son rattachement réseau et de son adressage IP.</dd><dt>Réalisation personnelle</dt><dd>Participation au brassage et au changement d’adresse IP. <span class="tbc" title="Information à vérifier avant l’oral">test ping réalisé ?</span></dd><dt>Accompagnement</dt><dd>Avec un technicien.</dd><dt>Résultat</dt><dd>Périphérique rattaché au réseau (adresses non publiées par confidentialité).</dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Répondre aux incidents et assister les utilisateurs</b> <span class="lv b">Avec accompagnement</span> — résolution d’un incident réseau sur un périphérique</li><li><b>Organiser et protéger l’environnement numérique</b> <span class="lv o">Observé</span> — importance du rattachement au bon réseau</li></ul></dd></dl><p class="ill">Voir l’explication du ping ci-dessous</p></article><aside class="notion"><b>Adresse IP, réseau et ping</b> <span class="st t">Théorie ajoutée</span><p>Une <b>adresse IP</b> identifie une machine dans un <b>réseau</b> ; un <b>sous-réseau</b> regroupe des machines qui communiquent directement. Un périphérique placé dans la mauvaise plage ne peut pas joindre ses serveurs. Le <b>ping</b> envoie des paquets ICMP et mesure la réponse : c’est la vérification de base de la connectivité après intervention.</p></aside><article class="fiche reveal visible" id="m-wifi"><header><h3>Bornes Wi-Fi</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>12 juin, centre d’action éducative de Bagneux : réinstallation d’une borne. 17 juin : nouvelle vérification de cette borne et intervention au brassage. 29 juin : vérification d’une borne à Vanves. 3 juillet : vérification de bornes et rebrassage.</dd><dt>Besoin</dt><dd>Des bornes n’émettaient plus correctement de signal.</dd><dt>Objectif</dt><dd>Borne de nouveau opérationnelle.</dd><dt>Matériel et outils</dt><dd>Borne Wi-Fi, câble réseau, baie de brassage, commutateur.</dd><dt>Déroulement</dt><dd><ol><li>Vérification du raccordement.</li><li>Brassage à la baie.</li><li>Réinstallation ou remplacement lorsque nécessaire.</li><li>Vérification après intervention.</li></ol></dd><dt>Diagnostic</dt><dd>Une borne est reliée par câble à un commutateur (qui peut l’alimenter). En l’absence de signal : vérifier le raccordement, puis le brassage à la baie, puis l’équipement lui-même.</dd><dt>Réalisation personnelle</dt><dd>Réinstallation de la borne de Bagneux et vérifications de brassage. <span class="tbc" title="Information à vérifier avant l’oral">détail personnel à préciser</span></dd><dt>Accompagnement</dt><dd>Avec un technicien.</dd><dt>Résultat</dt><dd>La borne de Bagneux a dû être revérifiée le 17 juin pour un problème de brassage ; résultat final non documenté. <span class="tbc" title="Information à vérifier avant l’oral">à compléter</span></dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Répondre aux incidents et assister les utilisateurs</b> <span class="lv b">Avec accompagnement</span> — diagnostic d’une absence de signal</li><li><b>Gérer le patrimoine informatique</b> <span class="lv b">Avec accompagnement</span> — suivi d’un équipement réseau</li></ul></dd></dl><p class="ill">Galerie 5 ci-dessous</p></article><article class="fiche reveal visible" id="m-app"><header><h3>Incident applicatif</h3><div><span class="st b">Participé, avec les techniciens</span></div></header><dl><dt>Contexte</dt><dd>3 juillet, cour d’appel de Versailles.</dd><dt>Besoin</dt><dd>Résoudre un problème d’application pour un utilisateur.</dd><dt>Réalisation personnelle</dt><dd>Participation à la résolution. <span class="tbc" title="Information à vérifier avant l’oral">nom du logiciel, cause et actions non documentés</span></dd><dt>Résultat</dt><dd>Non documenté dans mon journal.</dd></dl><p class="ill"></p></article><div class="gal" id="g5"><h4>Galerie 5 · Interventions réseau</h4><div class="grid"><figure data-gal="g5" data-t="Baie avec bornes Wi-Fi et commutateurs" data-d="Câbles de brassage reliant les commutateurs aux équipements ; deux boîtiers blancs sont des bornes. Étiquette d’un équipement masquée." data-s="Diagnostic Wi-Fi, brassage" data-m="m-wifi"><img loading="lazy" src="assets/stage/interventions/baie-bornes-wifi-commutateurs.jpg" alt="Baie avec bornes Wi-Fi et commutateurs"><figcaption>Baie contenant des commutateurs et des bornes Wi-Fi (boîtiers blancs), brassage en cours.</figcaption></figure><figure class="ping"><div class="term" aria-label="Exemple pédagogique de ping"><b>C:\&gt; ping 192.0.2.10</b><br>Réponse de 192.0.2.10 : octets=32 temps=2 ms<br>Réponse de 192.0.2.10 : octets=32 temps=2 ms<br><span class="dim">…</span><br>Paquets : envoyés = 4, reçus = 4, perdus = 0 (0 %)<br><br><b>C:\&gt; ping 192.0.2.99</b><br>Délai d’attente de la demande dépassé.<br><span class="dim">…</span></div><figcaption><b>Illustration pédagogique, pas une capture de mon stage.</b> Adresses 192.0.2.x réservées à la documentation. Dans la galerie réseau, les captures réelles sont présentées avec les adresses masquées.</figcaption></figure></div></div></div><div class="sub" id="s-res"><h3>Infrastructure réseau, baies et brassage</h3><aside class="notion"><b>Un réseau local (LAN)</b> <span class="st t">Théorie ajoutée</span><p>Un <b>LAN</b> relie les équipements d’un site par des <b>commutateurs</b> (switchs). Les postes, imprimantes et bornes se branchent sur leurs <b>ports</b> ; le <b>brassage</b> consiste à relier avec un câble le panneau de la baie (côté prises murales) au port du commutateur. Les liaisons sont en <b>cuivre</b> ou en <b>fibre optique</b> pour les longues distances. Un routeur ou un pare-feu relie le site à l’extérieur, ici au <b>RIE</b>. Le <b>DHCP</b> attribue les adresses IP et le <b>DNS</b> traduit les noms en adresses.</p></aside><figure class="schema"><svg viewBox="0 0 640 250" role="img" aria-label="Schéma pédagogique simplifié d’un réseau local" class="lan"><g fill="none" stroke="#39ff14" stroke-width="1.2" font-family="DM Mono,monospace" font-size="11" fill-opacity="0"><rect x="250" y="8" width="140" height="30"/><rect x="250" y="62" width="140" height="30"/><rect x="250" y="116" width="140" height="30"/><rect x="40" y="170" width="150" height="30"/><rect x="245" y="170" width="150" height="30"/><rect x="450" y="170" width="150" height="30"/><path d="M320 38v24M320 92v24M320 146v12M115 158h410M115 158v12M320 158v12M525 158v12"/><path d="M115 200v14M320 200v14M525 200v14" stroke-dasharray="3 3"/></g><g fill="#e8f5e8" font-family="DM Mono,monospace" font-size="11" text-anchor="middle"><text x="320" y="27">Réseau étendu (RIE)</text><text x="320" y="81">Routeur / pare-feu</text><text x="320" y="135">Commutateur cœur</text><text x="115" y="189">Commutateur d’étage</text><text x="320" y="189">Commutateur d’étage</text><text x="525" y="189">Commutateur d’étage</text><text x="115" y="232" fill="#7a9a7a">VLAN utilisateurs : postes</text><text x="320" y="232" fill="#7a9a7a">VLAN imprimantes</text><text x="525" y="232" fill="#7a9a7a">VLAN Wi-Fi : bornes</text></g></svg><figcaption>Schéma pédagogique simplifié, entièrement anonymisé. Il n’est pas l’architecture d’un site réel.</figcaption></figure><article class="fiche reveal visible" id="m-baie"><header><h3>Découverte des baies et du brassage</h3><div><span class="st o">Observé / expliqué</span></div></header><dl><dt>Contexte</dt><dd>11 juin : visite du local technique du tribunal judiciaire de Versailles, avec présentation. 23 juin : journée au tribunal judiciaire de Nanterre, visite des baies et des locaux (bâtiment principal et annexe).</dd><dt>Objectif</dt><dd>Comprendre la composition et l’organisation des baies.</dd><dt>Matériel et outils</dt><dd>Baies de brassage, panneaux, commutateurs, câblage.</dd><dt>Déroulement</dt><dd>Visite accompagnée : panneaux de brassage, commutateurs, câblage, organisation physique des équipements.</dd><dt>Réalisation personnelle</dt><dd>Observation ; je n’ai pas conçu ni configuré d’infrastructure.</dd><dt>Accompagnement</dt><dd>Présentations et explications par les techniciens.</dd><dt>Résultat</dt><dd>Compréhension du rôle du brassage et de l’organisation des baies par bâtiment et par étage.</dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Gérer le patrimoine informatique</b> <span class="lv o">Observé</span> — connaissance de l’infrastructure du parc</li><li><b>Organiser et protéger l’environnement numérique</b> <span class="lv o">Observé</span> — locaux techniques à accès contrôlé</li></ul></dd></dl><p class="ill">Galerie 4 ci-dessous</p></article><article class="fiche reveal visible" id="m-vlan"><header><h3>Audit des équipements et VLAN</h3><div><span class="st b">Participé, avec les techniciens</span><span class="st r">Réalisé</span></div></header><dl><dt>Contexte</dt><dd>9 juin : audit d’appareils branchés sur de mauvais ports. 10 juin : recensement des équipements hors zone du tribunal judiciaire de Versailles, le VLAN utilisateurs étant saturé.</dd><dt>Besoin</dt><dd>Un VLAN saturé et des équipements raccordés au mauvais endroit.</dd><dt>Objectif</dt><dd>Recenser les équipements hors zone pour les replacer.</dd><dt>Matériel et outils</dt><dd>Console DHCP, invite de commandes (ping), tableur.</dd><dt>Diagnostic</dt><dd>Relevé des équipements et ports concernés, vérification des plages DHCP (adresses utilisées et disponibles), contrôle de la réponse de chaque équipement avant toute décision.</dd><dt>Réalisation personnelle</dt><dd>Participation au recensement et vérification des plages DHCP ; <b>vérification personnelle des équipements par ping</b> depuis CMD.</dd><dt>Accompagnement</dt><dd>Décisions de déconnexion prises avec l’équipe.</dd><dt>Résultat</dt><dd>Équipements hors zone identifiés. <span class="tbc" title="Information à vérifier avant l’oral">nombre et suites données à préciser</span></dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Gérer le patrimoine informatique</b> <span class="lv b">Avec accompagnement</span> — inventaire des équipements du réseau</li><li><b>Organiser et protéger l’environnement numérique</b> <span class="lv b">Avec accompagnement</span> — segmentation et bon rattachement des équipements</li></ul></dd></dl><p class="ill">Schéma : <a href="#g1" data-go="g1">galerie 1</a></p></article><aside class="notion"><b>VLAN et DHCP</b> <span class="st t">Théorie ajoutée</span><p>Un <b>VLAN</b> découpe un commutateur en réseaux logiques : utilisateurs, imprimantes, Wi-Fi sont séparés selon leur usage, pour la sécurité et pour limiter la diffusion. Un équipement sur le mauvais VLAN peut accéder à ce qui ne le concerne pas ; un VLAN dont les adresses sont épuisées empêche de nouveaux équipements de se connecter. Une <b>étendue DHCP</b> est la plage d’adresses distribuée à un réseau, avec ses adresses utilisées et disponibles.</p></aside><aside class="notion"><b>Le ping avant de déconnecter</b> <span class="st t">Théorie ajoutée</span><p>Le <b>ping</b> utilise le protocole <b>ICMP</b> (demande d’écho, réponse d’écho). Une réponse prouve que l’équipement est joignable ; un « délai d’attente dépassé » indique l’absence de réponse. Une absence de réponse <b>ne prouve pas</b> qu’un équipement est inutilisé : il peut filtrer l’ICMP ou être éteint momentanément. Le ping était donc une vérification préalable, pas une preuve suffisante pour supprimer un équipement. Une réponse « hôte inaccessible » peut venir d’un routeur et non de l’équipement visé.</p></aside><article class="fiche reveal visible" id="m-inv"><header><h3>Inventaire des ressources</h3><div><span class="st r">Réalisé</span></div></header><dl><dt>Contexte</dt><dd>5 juin : création d’un tableau recensant les places utilisées et disponibles sur le serveur de Nanterre.</dd><dt>Besoin</dt><dd>Centraliser l’état d’utilisation des ressources.</dd><dt>Objectif</dt><dd>Disposer d’un suivi lisible.</dd><dt>Matériel et outils</dt><dd>Tableur.</dd><dt>Déroulement</dt><dd>Relevé des valeurs puis saisie dans le tableau. <span class="tbc" title="Information à vérifier avant l’oral">lien avec les étendues DHCP à confirmer</span></dd><dt>Réalisation personnelle</dt><dd>Création du tableau, <b>suivi manuel</b> (pas d’outil automatisé).</dd><dt>Résultat</dt><dd>Tableau de suivi : ressources utilisées et disponibles. Non publié (noms de réseaux internes).</dd><dt>Compétences</dt><dd><ul class="comp"><li><b>Gérer le patrimoine informatique</b> <span class="lv r">Autonomie</span> — tenue d’un inventaire de suivi</li></ul></dd></dl><p class="ill">Capture non publiée par confidentialité</p></article><div class="gal" id="g4"><h4>Galerie 4 · Infrastructure réseau</h4><div class="grid"><figure data-gal="g4" data-t="Baie de brassage organisée" data-d="Panneaux de brassage en partie haute, commutateurs en dessous. Étiquettes masquées." data-s="Organisation d’une baie" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/baie-brassage-organisee.jpg" alt="Baie de brassage organisée"><figcaption>Baie avec panneaux de brassage et commutateurs, câblage rangé.</figcaption></figure><figure data-gal="g4" data-t="Baie de brassage" data-d="Panneaux, commutateurs et nombreux cordons de brassage ; étiquettes masquées." data-s="Brassage" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/baie-brassage-locale-technique.jpg" alt="Baie de brassage"><figcaption>Baie de brassage d’un local technique, câblage dense.</figcaption></figure><figure data-gal="g4" data-t="Trois armoires d’un local technique" data-d="Panneaux de brassage et commutateurs au centre, serveurs rackables à droite. Étiquettes masquées." data-s="Organisation des locaux techniques" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/baies-locale-technique-trois-armoires.jpg" alt="Trois armoires d’un local technique"><figcaption>Local technique : armoires de brassage et serveurs.</figcaption></figure><figure data-gal="g4" data-t="Deux baies côte à côte" data-d="Cordons orange sur les panneaux (type de câble non confirmé)." data-s="Brassage" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/deux-baies-panneaux-brassage.jpg" alt="Deux baies côte à côte"><figcaption>Deux baies avec panneaux de brassage et commutateurs.</figcaption></figure><figure data-gal="g4" data-t="Baie très câblée" data-d="Illustre l’intérêt d’un brassage ordonné et documenté." data-s="Brassage" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/baie-cablage-dense.jpg" alt="Baie très câblée"><figcaption>Baie dont le câblage de brassage est très dense.</figcaption></figure>
+<figure data-gal="g4" data-t="Commutateur et serveur en armoire" data-d="Armoire ouverte : commutateur et serveur rackable Dell." data-s="Organisation des locaux techniques" data-m="m-baie"><img loading="lazy" src="assets/stage/reseau/baie-commutateur-serveur.jpg" alt="Commutateur et serveur en armoire"><figcaption>Armoire réseau avec commutateur et serveur rackable.</figcaption></figure>
+<figure data-gal="g4" data-t="Tableau des places utilisées et disponibles" data-d="Informations internes masquées." data-s="Diagnostic et suivi réseau" data-m="m-inv"><img loading="lazy" src="assets/stage/reseau/inventaire-places-vlan.jpg" alt="Tableau des places utilisées et disponibles"><figcaption>Tableau de suivi des adresses par VLAN (noms masqués).</figcaption></figure>
+<figure data-gal="g4" data-t="Statistiques d’une étendue DHCP" data-d="Informations internes masquées." data-s="Diagnostic et suivi réseau" data-m="m-vlan"><img loading="lazy" src="assets/stage/reseau/dhcp-statistiques-etendue.jpg" alt="Statistiques d’une étendue DHCP"><figcaption>Console DHCP : nombre d’adresses utilisées et disponibles d’une étendue.</figcaption></figure>
+<figure data-gal="g4" data-t="Console DHCP : baux d’adresses" data-d="Informations internes masquées." data-s="Diagnostic et suivi réseau" data-m="m-vlan"><img loading="lazy" src="assets/stage/reseau/dhcp-baux-adresses.jpg" alt="Console DHCP : baux d’adresses"><figcaption>Structure de la console DHCP et colonnes des baux (données masquées).</figcaption></figure>
+<figure data-gal="g4" data-t="Contrôle de connectivité par ping" data-d="Informations internes masquées." data-s="Diagnostic et suivi réseau" data-m="m-vlan"><img loading="lazy" src="assets/stage/reseau/ping-controle-connectivite.jpg" alt="Contrôle de connectivité par ping"><figcaption>Tests ping : réponses obtenues et hôte injoignable (adresses et compte masqués).</figcaption></figure></div></div></div><div class="sub" id="s-bkp"><h3>Sauvegardes et restaurations</h3><p>J’ai découvert l’environnement <b>Veeam Backup</b> et les notions de sauvegarde et de restauration. <span class="tbc" title="Information à vérifier avant l’oral">observation ou manipulation : à préciser avant l’oral</span> Je n’affirme donc ni administration de serveurs ni restauration réalisée.</p><aside class="notion"><b>Sauvegarde, restauration, RPO</b> <span class="st t">Théorie ajoutée</span><p>La <b>sauvegarde</b> copie les données pour pouvoir les retrouver ; la <b>restauration</b> les remet en service après une perte. Le <b>RPO</b> (<i>Recovery Point Objective</i>) est la perte de données maximale acceptable, exprimée en durée : un RPO de 24 h suppose une sauvegarde au moins quotidienne. Des procédures de restauration éprouvées conditionnent la continuité de service.</p></aside></div><div class="sub" id="s-rgpd"><h3>Sensibilisation à la protection des données personnelles</h3><p>Le <b>8 juin 2026</b>, j’ai obtenu une <b>attestation de suivi de la CNIL</b> pour le <b>Module 1 : Le RGPD et ses notions clés</b>, avec un score de <b>80 %</b>. Il s’agit d’une attestation de suivi d’un module de sensibilisation, pas d’une certification professionnelle.</p><aside class="notion"><b>Notions clés</b> <span class="st t">Théorie ajoutée</span><p>Une <b>donnée personnelle</b> identifie directement ou indirectement une personne. Un <b>traitement</b> est toute opération sur ces données (collecte, consultation, stockage). Le RGPD impose la <b>confidentialité</b>, la protection des informations et des responsabilités précises à ceux qui traitent les données.</p></aside><p>Dans le service, je travaillais auprès d’agents d’un ministère : accès aux locaux techniques, postes et réseaux contenant des informations personnelles. C’est pourquoi ce portfolio ne publie ni nom, ni adresse IP, ni nom de machine.</p><div class="gal" id="g7"><h4>Galerie 7 · Formation</h4><div class="grid"><figure data-gal="g7" data-t="Attestation CNIL, RGPD module 1" data-d="Attestation de suivi, non professionnelle." data-s="Protection des données" data-m="s-rgpd"><img loading="lazy" src="assets/stage/certifications/attestation-cnil-rgpd-module-1.jpg" alt="Attestation CNIL, RGPD module 1"><figcaption>Attestation de suivi du module 1 « Le RGPD et ses notions clés », 8 juin 2026, score 80 %.</figcaption></figure></div></div></div><div class="sub" id="s-chrono"><h3>Journal de stage et chronologie</h3><p>Chronologie tirée de mon journal. Les jours sans activité renseignée ne sont pas remplis.</p><div class="wk-tabs"><button class="tool on" data-wk="0">S1</button><button class="tool" data-wk="1">S2</button><button class="tool" data-wk="2">S3</button><button class="tool" data-wk="3">S4</button><button class="tool" data-wk="4">S5</button><button class="tool" data-wk="5">S6</button></div><div class="wk on" data-p="0"><h4>Semaine 1 · 25 mai – 29 mai</h4><ul><li><b>26 mai</b> Découverte du service, des collègues et des applications de ticketing (TID, remplacé par ASSIST) <a href="#s-assist" data-go="s-assist">→ fiche</a></li><li><b>27 mai</b> Masterisation de postes utilisateurs <a href="#m-mast" data-go="m-mast">→ fiche</a></li><li><b>29 mai</b> Dépôt de postes ; au tribunal judiciaire de Versailles : téléphone qui ne sonnait pas, installation d’écran sur station d’accueil <a href="#m-install" data-go="m-install">→ fiche</a></li></ul><p class="dim">Le 25 mai (Pentecôte) n’est pas travaillé.</p></div><div class="wk" data-p="1"><h4>Semaine 2 · 1 – 5 juin</h4><ul><li><b>3 juin</b> Résolution d’un problème de téléphonie à Vanves <a href="#m-tel" data-go="m-tel">→ fiche</a></li><li><b>5 juin</b> Brassage d’une imprimante et changement d’IP (PJJ Versailles) ; tableau des places utilisées et disponibles (Nanterre) <a href="#m-imp" data-go="m-imp">→ fiche</a></li></ul></div><div class="wk" data-p="2"><h4>Semaine 3 · 8 – 12 juin</h4><ul><li><b>8 juin</b> Attestation CNIL, module 1 du RGPD <a href="#s-rgpd" data-go="s-rgpd">→ fiche</a></li><li><b>9 juin</b> Audit d’appareils branchés sur de mauvais ports <a href="#m-vlan" data-go="m-vlan">→ fiche</a></li><li><b>10 juin</b> Recensement des équipements hors zone (TJ Versailles, VLAN utilisateurs saturé) <a href="#m-vlan" data-go="m-vlan">→ fiche</a></li><li><b>11 juin</b> Visite du local technique et de la baie de brassage <a href="#m-baie" data-go="m-baie">→ fiche</a></li><li><b>12 juin</b> Réinstallation d’une borne Wi-Fi (CAE de Bagneux) <a href="#m-wifi" data-go="m-wifi">→ fiche</a></li></ul></div><div class="wk" data-p="3"><h4>Semaine 4 · 15 – 19 juin</h4><ul><li><b>17 juin</b> Revérification de la borne de Bagneux (brassage) ; masterisation de postes <a href="#m-wifi" data-go="m-wifi">→ fiche</a></li><li><b>18 juin</b> Récupération d’un portable (maison d’arrêt de Versailles) ; masterisation <a href="#m-mast" data-go="m-mast">→ fiche</a></li><li><b>19 juin</b> Masterisation ; cour d’appel de Versailles : téléphonie, brassage de test <a href="#m-tel" data-go="m-tel">→ fiche</a></li></ul></div><div class="wk" data-p="4"><h4>Semaine 5 · 22 – 26 juin</h4><ul><li><b>23 juin</b> Journée au TJ de Nanterre : visite des baies, des locaux et du bâtiment annexe ; masterisation d’un poste Lenovo <a href="#m-baie" data-go="m-baie">→ fiche</a></li><li><b>26 juin</b> Masterisation de postes <a href="#m-mast" data-go="m-mast">→ fiche</a></li></ul></div><div class="wk" data-p="5"><h4>Semaine 6 · 29 juin – 3 juillet</h4><ul><li><b>29 juin</b> Vérification d’une borne réseau à Vanves <a href="#m-wifi" data-go="m-wifi">→ fiche</a></li><li><b>3 juillet</b> Vérification de bornes Wi-Fi (rebrassage) ; incident applicatif à la cour d’appel de Versailles ; masterisation <a href="#m-app" data-go="m-app">→ fiche</a></li></ul></div></div><div class="sub" id="s-comp"><h3>Compétences du BTS SIO illustrées</h3><p>Seules les compétences réellement rencontrées sont listées, avec le niveau d’autonomie. Chaque fiche détaille le lien avec la mission.</p><div class="scroll"><table class="tools"><thead><tr><th>Compétence</th><th>Niveau</th><th>Missions</th></tr></thead><tbody><tr><td>Gérer le patrimoine informatique</td><td>Avec accompagnement ; autonomie (inventaire)</td><td>Masterisation, installation, audit VLAN, inventaire</td></tr><tr><td>Répondre aux incidents et assister les utilisateurs</td><td>Avec accompagnement</td><td>Téléphonie, imprimante, Wi-Fi, incident applicatif</td></tr><tr><td>Mettre à disposition un service informatique</td><td>Avec accompagnement</td><td>Masterisation, installation des postes</td></tr><tr><td>Organiser et protéger l’environnement numérique</td><td>Observé ; avec accompagnement</td><td>Audit VLAN, baies, RGPD</td></tr></tbody></table></div></div></div>
+
+    <div class="stage-card reveal visible" style="transition-delay:0.2s">
+      <div class="projet-header">
+        <div>
+          <div class="projet-num">Stage 2ème année</div>
+          <div class="projet-title">À venir</div>
+        </div>
+        <span class="badge">2026–2027</span>
+      </div>
+      <p class="projet-placeholder" style="margin-top:12px;">
+        Description de l'entreprise, contexte, missions confiées et réalisations.<br>
+        À compléter lors de la 2ème année.
+      </p>
+    </div>
+  </section>
+
+  <!-- VEILLE TECHNOLOGIQUE -->
+  <section id="veille">
+    <div class="section-header reveal visible">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Veille Technologique</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="veille-info reveal visible" style="transition-delay:0.1s">
+      <div class="card">
+        <div class="card-title">Définition</div>
+        <p style="color:var(--muted); font-size:0.85rem; line-height:1.7;">
+          La veille technologique est un processus continu de collecte, d'analyse et de diffusion d'informations sur les évolutions technologiques d'un secteur, afin d'anticiper les changements et de rester à jour.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">Outils utilisés</div>
+        <div class="skill-list">
+          <span class="skill-tag">Pearltrees</span>
+          <span class="skill-tag">Google Alertes</span>
+          <span class="skill-tag">Newsletters</span>
+          <span class="skill-tag">Flux RSS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pearltrees-block reveal" style="transition-delay:0.2s">
+      <iframe src="https://www.pearltrees.com/no2p/sujet-veille/id103183467?embed=2" height="500" allowfullscreen="" title="Veille technologique – Nathan OPPON" style="width:100%; border:none; display:block;"></iframe>
+      <div class="pearltrees-meta">
+        <span>📌 Mis à jour régulièrement via Pearltrees</span>
+        <a href="https://www.pearltrees.com/no2p/sujet-veille/id103183467?embed=2&d=20260519140" target="_blank" rel="noopener">
+          Voir sur Pearltrees ↗
+        </a> 
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid reveal" style="transition-delay:0.1s">
+      <a href="mailto:nathanvivien.o@gmail.com" class="contact-item">
+        <span class="contact-icon">✉</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">nathanvivien.o@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/nathan-oppon-746800390?" target="_blank" class="contact-item">
+        <span class="contact-icon">💼</span>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">nathan-oppon</div>
+        </div>
+      </a>
+      <a href="https://github.com/No2p971" target="_blank" class="contact-item">
+        <span class="contact-icon">⌨</span>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">No2p971</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default;">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Localisation</div>
+          <div class="contact-value">Plaisir, Île-de-France</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 <span>Nathan OPPON</span> · BTS SIO SLAM</span>
+    <span>Lycée Jean Vilar · Plaisir</span>
+  </footer>
+
+  <script>
+    // === CURSOR ===
+    const cursor = document.getElementById('cursor');
+
+    let lastX = 0, lastY = 0;
+
+    function spawnBit(x, y) {
+      const bit = document.createElement('span');
+      bit.textContent = Math.random() < 0.5 ? '0' : '1';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 10 + Math.random() * 22;
+      const offsetX = Math.cos(angle) * dist;
+      const offsetY = Math.sin(angle) * dist;
+      const size = 9 + Math.random() * 8;
+      const duration = 500 + Math.random() * 600;
+
+      Object.assign(bit.style, {
+        position: 'fixed',
+        left: x + 'px',
+        top: y + 'px',
+        color: '#39ff14',
+        fontFamily: "'DM Mono', monospace",
+        fontSize: size + 'px',
+        fontWeight: '700',
+        pointerEvents: 'none',
+        zIndex: '9990',
+        userSelect: 'none',
+        textShadow: 'none',
+        opacity: '1',
+        transform: 'translate(-50%, -50%)',
+        transition: `transform ${duration}ms ease-out, opacity ${duration}ms ease-out`,
+      });
+
+      document.body.appendChild(bit);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bit.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px))`;
+          bit.style.opacity = '0';
+        });
+      });
+
+      setTimeout(() => bit.remove(), duration + 50);
+    }
+
+    let lastSpawn = 0;
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      const speed = Math.sqrt(dx * dx + dy * dy);
+      lastX = e.clientX; lastY = e.clientY;
+
+      const now = Date.now();
+      const minInterval = speed > 10 ? 70 : 130;
+      if (now - lastSpawn > minInterval && !document.body.classList.contains('oral')) {
+        lastSpawn = now;
+        const count = speed > 12 ? 2 : 1;
+        for (let i = 0; i < count; i++) spawnBit(e.clientX, e.clientY);
+      }
+    });
+
+    // === TOAST ===
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // === REVEAL ON SCROLL ===
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // === PHOTO UPLOAD ===
+    document.getElementById('photo-input').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const preview = document.getElementById('photoPreview');
+        const placeholder = document.getElementById('photoPlaceholder');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        placeholder.style.display = 'none';
+        showToast('✅ Photo mise à jour !');
+        localStorage.setItem('portfolio_photo', e.target.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // === RESTORE PHOTO FROM LOCALSTORAGE ===
+    const savedPhoto = localStorage.getItem('portfolio_photo');
+    if (savedPhoto) {
+      const preview = document.getElementById('photoPreview');
+      const placeholder = document.getElementById('photoPlaceholder');
+      preview.src = savedPhoto;
+      preview.style.display = 'block';
+      placeholder.style.display = 'none';
+    }
+
+    
+  </script>
+
+  <!-- PIXEL MATRIX BACKGROUND -->
+  <canvas id="matrixBg" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.3;"></canvas>
+  <script>
+    (function() {
+      const canvas = document.getElementById('matrixBg');
+      const ctx = canvas.getContext('2d');
+      const CELL = 11;
+      const COLS_MAX = 200;
+      let cols, rows, drops;
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        cols  = Math.min(Math.floor(canvas.width / CELL), COLS_MAX);
+        rows  = Math.floor(canvas.height / CELL);
+        drops = Array.from({length: cols}, () => Math.random() * -rows);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.fillStyle = 'rgba(8,12,8,0.22)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${CELL - 1}px "DM Mono", monospace`;
+
+        for (let i = 0; i < cols; i++) {
+          const y = Math.floor(drops[i]);
+          const x = i * CELL;
+
+          // Tête — blanc-vert vif
+          ctx.fillStyle = '#ccffcc';
+          ctx.shadowColor = '#39ff14';
+          ctx.shadowBlur = 0;
+          ctx.fillText(Math.random() < 0.5 ? '0' : '1', x, y * CELL);
+
+          // Traîne — vert qui s'estompe
+          for (let j = 1; j < 6; j++) {
+            const yy = y - j;
+            if (yy < 0) continue;
+            const alpha = (1 - j / 6) * 0.35;
+            ctx.fillStyle = `rgba(57,255,20,${alpha})`;
+            ctx.shadowBlur = 0;
+            ctx.fillText(Math.random() < 0.5 ? '0' : '1', x, yy * CELL);
+          }
+
+          ctx.shadowBlur = 0;
+
+          drops[i] += 0.25 + Math.random() * 0.25;
+          if (drops[i] > rows + 10 && Math.random() > 0.97) {
+            drops[i] = Math.random() * -rows;
+          }
+        }
+      }
+
+      let last = 0, run = true;
+      function loop(t) { requestAnimationFrame(loop); if (!run || document.hidden || t - last < 66) return; last = t; draw(); }
+      window.__matrix = { set(v) { run = v; if (!v) ctx.clearRect(0, 0, canvas.width, canvas.height); } };
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(loop);
+    })();
+  </script>
+
+
+  <div id="ov" role="dialog" aria-modal="true">
+    <div class="panel" id="pSearch">
+      <input id="q" type="text" placeholder="Rechercher : PHP, SQL, projet, veille, stage, CV…" autocomplete="off" aria-label="Recherche">
+      <ul class="res" id="resList"></ul>
+      <p class="hint">↑ ↓ pour choisir · Entrée pour aller à l’élément · Échap pour fermer</p>
+    </div>
+    <div class="panel" id="pQuick">
+      <h4>Accès rapide</h4>
+      <ul class="res" id="quickList"></ul>
+      <p class="hint">Touches 1–9 · J / K section suivante / précédente · H accueil · / recherche · O mode oral</p>
+    </div>
+    <div class="panel" id="pLb"><header><span id="lbN"></span><div><button class="tool" id="lbPrev">‹</button><button class="tool" id="lbNext">›</button><button class="tool" id="lbX">✕</button></div></header><div class="lbimg"><img id="lbImg" alt=""></div><div class="lbtxt"><h4 id="lbT"></h4><p id="lbC"></p><p id="lbD"></p><p id="lbS"></p><p><a href="#" id="lbM">→ Voir la mission</a></p></div></div>
+    <div class="panel" id="viewer"><header><span id="vTitle"></span><button class="tool" id="vClose">✕ Fermer</button></header><iframe id="vFrame" title="Document"></iframe></div>
+  </div>
+  <div class="oralbar" aria-label="Navigation mode oral">
+    <button class="tool" id="oPrev">‹ Préc.</button><span class="cur" id="oCur">Accueil</span><button class="tool" id="oNext">Suiv. ›</button>
+    <button class="tool" id="oQuick">☰ Menu</button><button class="tool" id="oSearch">⌕</button><button class="tool" id="oExit">Quitter</button>
+  </div>
+  <script>
+  (function () {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const txt = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const SECS = $$('section[id]');
+    const NAMES = { hero: 'Accueil', profil: 'Profil', btssio: 'BTS SIO', projets: 'Projets', stages: 'Stages', veille: 'Veille', contact: 'Contact' };
+    const QUICK = [['hero', 'Accueil / présentation'], ['profil', 'Profil et compétences'], ['btssio', 'Présentation du BTS SIO'], ['projets', 'Projets et réalisations'],
+      ['e5', 'Tableau de synthèse E5'], ['stages', 'Stages'], ['veille', 'Veille technologique'], ['cv', 'Curriculum vitae'], ['contact', 'Contact'],
+      ['s-mast', 'Stage : masterisation'], ['m-vlan', 'Stage : audit VLAN'], ['s-chrono', 'Stage : chronologie']];
+    const ov = $('#ov'); let cur = 'hero', sel = 0, results = [];
+
+    /* ---- aller à un élément ---- */
+    function go(t) {
+      const el = typeof t === 'string' ? document.getElementById(t) : t; if (!el) return;
+      closeAll();
+      [el, ...$$('.reveal', el)].forEach(x => x.classList.add('visible'));
+      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: el.matches('section') ? 'start' : 'center' });
+      if (!el.matches('section')) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
+      try { if (el.id) history.replaceState(null, '', '#' + el.id); } catch (_) {}
+    }
+    const step = d => { const i = SECS.findIndex(s => s.id === cur); go(SECS[Math.max(0, Math.min(SECS.length - 1, i + d))]); };
+
+    /* ---- section active ---- */
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; cur = e.target.id;
+      $$('.nav-links a').forEach(a => { const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      $('#oCur').textContent = NAMES[cur] || cur;
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    SECS.forEach(s => spy.observe(s));
+
+    $$('.nav-links a, .nav-logo').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+    $$('.hero-cta a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+
+    /* ---- panneaux ---- */
+    function closeAll() { if (ov.contains(document.activeElement)) document.activeElement.blur(); ov.classList.remove('on'); $$('.panel').forEach(p => p.classList.remove('on')); $('#vFrame').removeAttribute('src'); }
+    function open(id) { closeAll(); ov.classList.add('on'); $('#' + id).classList.add('on'); }
+    function openSearch() { open('pSearch'); $('#q').value = ''; render(''); $('#q').focus(); }
+    function openQuick() {
+      open('pQuick');
+      $('#quickList').innerHTML = QUICK.filter(q => document.getElementById(q[0])).map((q, i) => `<li data-id="${q[0]}"><span>${q[1]}</span><kbd>${i < 9 ? i + 1 : ''}</kbd></li>`).join('');
+    }
+    $('#quickList').addEventListener('click', e => { const li = e.target.closest('li'); if (li) go(li.dataset.id); });
+    ov.addEventListener('mousedown', e => { if (e.target === ov) closeAll(); });
+    $('#vClose').onclick = closeAll; window.__ui = { open, go, closeAll };
+
+    /* ---- recherche : index construit depuis le contenu réel de la page ---- */
+    const INDEX = [];
+    function add(el, label, type, sec, own) { label = label.replace(/\s+/g, ' ').trim(); if (label) INDEX.push({ el, label, type, sec, key: norm(own ? label : label + ' ' + txt(el)) }); }
+    SECS.forEach(sec => {
+      const name = NAMES[sec.id] || sec.id;
+      add(sec, sec.id === 'hero' ? 'Accueil' : txt($('.section-title', sec)), 'Section', name, true);
+      $$('.projet-card, .stage-card', sec).forEach(el => add(el, txt($('.projet-num', el)) + ' · ' + txt($('.projet-title', el)), sec.id === 'stages' ? 'Stage' : 'Projet', name));
+      $$('.skill-tag', sec).forEach(el => add(el, txt(el), 'Compétence / techno', name, true));
+      $$('.bts-option-card', sec).forEach(el => add(el, 'Option ' + txt($('.bts-option-name', el)).replace('Option ', ''), 'BTS SIO', name));
+      $$('.bts-rep-item', sec).forEach(el => add(el, txt($('.bts-rep-title', el)), 'BTS SIO', name));
+      $$('.card', sec).forEach(el => { const t = $('.card-title', el); if (t) add(el, txt(t).replace(/^\/\/\s*/, ''), el.id ? 'Document' : 'Bloc', name); });
+      $$('.contact-item', sec).forEach(el => add(el, txt($('.contact-label', el)), 'Contact', name));
+      $$('.sub, .fiche', sec).forEach(el => add(el, txt($('h3', el)), el.classList.contains('fiche') ? 'Mission de stage' : 'Rubrique du stage', name));
+      $$('.tool-item', sec).forEach(el => add(el, txt($('td', el)), 'Outil', name, false));
+      $$('figure[data-t]', sec).forEach(el => add(el, el.dataset.t, 'Photo / capture', name, false));
+    });
+    function render(v) {
+      const toks = norm(v).split(/\s+/).filter(Boolean);
+      results = !toks.length ? INDEX.filter(r => r.type === 'Section').slice(0, 8)
+        : INDEX.filter(r => toks.every(t => r.key.includes(t))).sort((a, b) => sc(a, toks) - sc(b, toks)).slice(0, 8);
+      sel = 0; draw();
+    }
+    function sc(r, t) { const l = norm(r.label); return l.startsWith(t[0]) ? 0 : l.includes(t[0]) ? 1 : 2; }
+    function draw() {
+      $('#resList').innerHTML = results.length ? results.map((r, i) => `<li class="${i === sel ? 'sel' : ''}" data-i="${i}"><span>${r.label}</span><small>${r.type} · ${r.sec}</small></li>`).join('') : '<li class="empty" style="cursor:default">Aucun résultat dans le portfolio</li>';
+    }
+    $('#q').addEventListener('input', e => render(e.target.value));
+    $('#q').addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % (results.length || 1); draw(); }
+      if (e.key === 'Enter' && results[sel]) go(results[sel].el);
+    });
+    $('#resList').addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) go(results[li.dataset.i].el); });
+
+    /* ---- navigation contextuelle ---- */
+    function chips(items, cls) { const d = document.createElement('div'); d.className = 'ctx ' + (cls || ''); items.forEach(([l, el]) => { const a = document.createElement('a'); a.href = '#'; a.textContent = l; a.onclick = e => { e.preventDefault(); go(el); }; d.appendChild(a); }); return d; }
+    ['projets', 'stages'].forEach(id => {
+      const sec = document.getElementById(id), cards = $$('.projet-card, .stage-card, #e5', sec); if (cards.length < 2) return;
+      $('.section-header', sec).after(chips(cards.map(c => [c.id === 'e5' ? 'Tableau E5' : txt($('.projet-num', c)), c])));
+    });
+    $$('.projet-card').forEach(c => { const p = $$('[data-part]', c); if (p.length) c.insertBefore(chips(p.map(x => [x.dataset.part, x]), 'in'), c.firstChild); });
+
+    /* ---- mode oral ---- */
+    function oral(on) {
+      document.body.classList.toggle('oral', on); $('#bOral').setAttribute('aria-pressed', on);
+      if (window.__matrix) window.__matrix.set(!on);
+      try { localStorage.setItem('portfolio_oral', on ? '1' : '0'); } catch (_) {}
+    }
+    $('#bOral').onclick = () => oral(!document.body.classList.contains('oral'));
+    $('#oExit').onclick = () => oral(false);
+    $('#oPrev').onclick = () => step(-1); $('#oNext').onclick = () => step(1);
+    $('#oQuick').onclick = openQuick; $('#oSearch').onclick = openSearch;
+    $('#bSearch').onclick = openSearch; $('#bQuick').onclick = openQuick;
+    try { if (localStorage.getItem('portfolio_oral') === '1') setTimeout(() => oral(true), 0); } catch (_) {}
+
+    /* ---- clavier (ignoré dans les champs de saisie) ---- */
+    addEventListener('keydown', e => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+      if (e.key === 'Escape') { closeAll(); return; }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase(), modal = ov.classList.contains('on');
+      if (modal && !$('#pQuick').classList.contains('on')) return;
+      if (/^[1-9]$/.test(k)) { const q = QUICK.filter(q => document.getElementById(q[0]))[k - 1]; if (q) go(q[0]); }
+      else if (k === '/') { e.preventDefault(); openSearch(); }
+      else if (k === 'q') modal ? closeAll() : openQuick();
+      else if (k === 'o') oral(!document.body.classList.contains('oral'));
+      else if (k === 'h') go('hero');
+      else if (k === 'j') step(1);
+      else if (k === 'k') step(-1);
+    });
+
+    /* ---- documents : enregistrés dans le navigateur (IndexedDB), consultables dans la page ---- */
+    const DB = new Promise(r => { try { const q = indexedDB.open('portfolio', 1); q.onupgradeneeded = () => q.result.createObjectStore('f'); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch (_) { r(null); } });
+    const dbGet = k => DB.then(d => d ? new Promise(r => { const q = d.transaction('f').objectStore('f').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(); }) : undefined);
+    const dbSet = (k, v) => DB.then(d => d && d.transaction('f', 'readwrite').objectStore('f').put(v, k));
+    function doc(key, inputId, blockId, linkId, label) {
+      const input = document.getElementById(inputId), block = document.getElementById(blockId), link = document.getElementById(linkId);
+      function show(file) {
+        const url = URL.createObjectURL(file);
+        link.href = url; link.download = file.name; link.textContent = '⬇ Télécharger – ' + file.name; link.style.display = 'inline-block';
+        $('p', block).innerHTML = '✅ ' + file.name + ' chargé';
+        let b = link.previousElementSibling; if (!b || !b.classList.contains('vbtn')) { b = document.createElement('button'); b.className = 'btn btn-outline vbtn'; b.style.cssText = 'font-size:.75rem;padding:10px 20px;margin:14px 16px 0 0'; b.textContent = 'Consulter ici'; link.before(b); }
+        b.onclick = () => { open('viewer'); $('#vTitle').textContent = label + ' – ' + file.name; $('#vFrame').src = url; };
+      }
+      input.addEventListener('change', () => { const f = input.files[0]; if (!f) return; show(f); dbSet(key, f); if (window.showToast) showToast('✅ ' + label + ' ajouté'); });
+      dbGet(key).then(f => f && show(f));
+    }
+    doc('cv', 'cv-input', 'cvBlock', 'cvLink', 'CV');
+    doc('e5', 'e5-input', 'e5Block', 'e5Link', 'Tableau E5');
+  })();
+  </script>
+
+  <script>
+  (function () {
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], U = window.__ui;
+    document.addEventListener('click', e => {
+      const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); U.go(g.dataset.go); return; }
+      const w = e.target.closest('[data-wk]'); if (w) { $$('.wk-tabs .tool').forEach(b => b.classList.toggle('on', b === w)); $$('.wk').forEach(p => p.classList.toggle('on', p.dataset.p === w.dataset.wk)); return; }
+      const f = e.target.closest('.gal figure[data-gal]'); if (f && e.target.tagName === 'IMG') show(f);
+    });
+    let list = [], idx = 0;
+    function show(f) {
+      list = $$('figure[data-gal="' + f.dataset.gal + '"]'); idx = list.indexOf(f); U.open('pLb'); fill();
+    }
+    function fill() {
+      const f = list[idx], i = $('img', f);
+      $('#lbImg').src = i.src; $('#lbImg').alt = i.alt; $('#lbN').textContent = (idx + 1) + ' / ' + list.length;
+      $('#lbT').textContent = f.dataset.t; $('#lbC').textContent = $('figcaption', f).textContent;
+      $('#lbD').textContent = 'Description technique : ' + f.dataset.d; $('#lbS').textContent = 'Compétence illustrée : ' + f.dataset.s;
+      const m = $('#lbM'); m.style.display = f.dataset.m ? '' : 'none'; m.onclick = e => { e.preventDefault(); U.go(f.dataset.m); };
+    }
+    const step = d => { if (!list.length) return; idx = (idx + d + list.length) % list.length; fill(); };
+    $('#lbPrev').onclick = () => step(-1); $('#lbNext').onclick = () => step(1); $('#lbX').onclick = U.closeAll;
+    addEventListener('keydown', e => { if ($('#pLb').classList.contains('on')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); } });
+    const links = $$('.stage-nav a'), spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.go === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+    $$('.stage-body .sub, .stage-body .sub2').forEach(s => spy.observe(s));
+  })();
+  </script>
+<style>
+body.oral { --muted:#b9c9b9; --text:#eef6ee; }
+body.oral nav[aria-label="Navigation principale"], body.oral .pense, body.oral .legend { display:none; }
+body.oral .stage-nav { top:0; gap:24px; padding:14px 0; }
+body.oral .stage-nav a { font-size:.95rem; }
+body.oral section { padding-top:32px; }
+body.oral .sub p, body.oral .sub li, body.oral .sub td, body.oral .fiche dd, body.oral .notion, body.oral .card p, body.oral .bts-intro p, body.oral .bts-option-desc, body.oral .bts-rep-desc { font-size:1.12rem; line-height:1.65; }
+body.oral figcaption, body.oral .fiche dt, body.oral .tools th, body.oral .st, body.oral .oralbar .tool { font-size:.95rem; }
+body.oral .sub > h3 { font-size:2rem; }
+body.oral .fiche h3 { font-size:1.5rem; }
+body.oral .fiche dl { grid-template-columns:190px 1fr; }
+body.oral .gal .grid { grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); }
+body.oral .gal figure img { height:300px; object-fit:contain; }
+body.oral .fiche:not(.open) .plus { display:none; }
+.more { display:none; }
+body.oral .more { display:inline-block; font:inherit; font-size:1rem; color:var(--neon); background:none; border:1px solid var(--neon); padding:8px 16px; margin-top:10px; cursor:pointer; }
+#pLb.on { width:min(1280px,96vw); max-height:92vh; }
+#pLb #lbImg { display:block; width:100%; height:68vh; max-height:none; object-fit:contain; }
+#ov:has(#pLb.on) { padding-top:3vh; }
+@media (max-width:700px) { body.oral .gal .grid, body.oral .fiche dl { grid-template-columns:1fr; } }
+</style>
+<script>
+document.querySelectorAll('.fiche').forEach(f => {
+  const keep = /^(contexte|besoin|réalisation personnelle)/i; let show = true;
+  f.querySelectorAll('dl > *').forEach(e => { if (e.tagName === 'DT') show = keep.test(e.textContent.trim()); if (!show) e.classList.add('plus'); });
+  if (!f.querySelector('.plus')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'more';
+  const label = () => { const o = f.classList.contains('open'); b.textContent = o ? 'Réduire la fiche' : 'Voir le détail'; b.setAttribute('aria-expanded', o); };
+  b.onclick = () => { f.classList.toggle('open'); label(); }; label(); f.appendChild(b);
+});
+</script>
+<style>#cv{grid-column:1/-1}.cvimg,.mcd{width:100%;height:auto;background:#fff}.cvimg{max-width:800px;display:block;margin:0 auto}.maq{width:100%;height:760px;border:1px solid var(--neon)}
+.e5wrap{overflow-x:auto}.e5t{border-collapse:collapse;width:100%;min-width:760px}.e5t th,.e5t td{border:1px solid var(--border);padding:8px;text-align:center}.e5t td:first-child{text-align:left}
+.go{color:inherit;text-decoration:underline;text-underline-offset:4px;display:block;padding:6px 0}.go:hover,.go:focus{color:var(--neon)}.ck{display:block;font-size:1.5rem;color:var(--neon);text-decoration:none;padding:6px}.ck:hover,.ck:focus{background:var(--neon);color:#000}
+.projet-card h4{margin:22px 0 8px;color:var(--neon)}.projet-card ul,.projet-card ol{padding-left:22px;line-height:1.7}#p1,#p2,#p-tp6,#p-presence,#ppe-orga,#ppe-maq,#ppe-docs,#e5{scroll-margin-top:110px}
+body.oral .projet-card p,body.oral .projet-card li,body.oral .e5t{font-size:1.1rem}.tbcx{color:#ffd95a}
+#why{position:fixed;left:12px;right:12px;bottom:70px;z-index:160;background:#0b120b;color:#fff;border:2px solid var(--neon);padding:14px;font-size:1.05rem}#why button{margin-left:12px;padding:8px 14px;cursor:pointer}#tp6-git,#tp6-app{scroll-margin-top:110px}figure{margin:0 0 18px}#tm-go,#tm-rz{opacity:.6}#tm-go:hover,#tm-rz:hover,.bientot #tm-go,.fin #tm-go{opacity:1}.code{border:1px solid #2a3a2a;background:#14151a;text-align:left;margin-bottom:18px}.codebar{padding:8px 14px;color:#8be9fd;border-bottom:1px solid #2a3a2a}.code pre{margin:0;padding:12px 14px;max-height:620px;overflow:auto;color:#e6e6e6;font:14px/1.6 "DM Mono",Consolas,monospace;counter-reset:l;white-space:pre}.ln::before{counter-increment:l;content:counter(l);display:inline-block;width:3ch;margin-right:18px;text-align:right;color:#6b7280}.ln{display:inline}.hk{color:#c792ea}.hs{color:#ffb86c}.hv{color:#82aaff}.hn{color:#82aaff}.ht{color:#4ee6e6}.hf{color:#ffd866}.hc{color:#7f8c8d}.code code,.code code span{background:none;border:0;padding:0;margin:0;text-shadow:none;font-size:inherit;font-family:inherit}.code code{color:#e6e6e6}.code .ln::before{background:none}body.oral .code pre{font-size:17px}#tp6-code{scroll-margin-top:110px}</style>
+<div id="why" hidden role="status"><span></span><button type="button" id="back">← Retour au tableau</button></div>
+<script>(()=>{const w=document.getElementById('why');
+document.querySelectorAll('.ck,.go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const t=document.getElementById(a.hash.slice(1));if(!t)return;w.querySelector('span').textContent=a.dataset.why;w.hidden=false;t.classList.add('visible','open');const go=()=>t.scrollIntoView({block:"start",behavior:"instant"});go();setTimeout(go,400);}));
+document.getElementById('back').onclick=()=>{w.hidden=true;document.getElementById('e5').scrollIntoView();};})();</script>
+<style>#tm{position:fixed;left:8px;bottom:8px;z-index:170;display:flex;gap:2px;opacity:.55}#tm:hover,#tm:focus-within,#tm.fin{opacity:1}
+#tm button{font:inherit;font-size:.85rem;background:#0b120b;color:#b9c9b9;border:1px solid #2a3a2a;padding:4px 8px;cursor:pointer}#tm.bientot button{color:#ffd95a}#tm.fin button{color:#ff6b6b;border-color:#ff6b6b}
+@media(max-width:700px){#tm{bottom:64px}}@media print{#tm{display:none}}</style>
+<div id="tm"><button type="button" id="tm-go" title="Démarrer ou mettre en pause">⏱ 10:00</button><button type="button" id="tm-rz" title="Remettre à 10:00" aria-label="Remettre à zéro">↺</button></div>
+<script>(()=>{const D=600000,box=document.getElementById('tm'),go=document.getElementById('tm-go');let left=D,end=0,id=0;
+const draw=()=>{if(end)left=Math.max(0,end-Date.now());const s=Math.ceil(left/1000);go.textContent=(end?'⏱ ':'⏸ ')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');box.className=s===0?'fin':s<=120?'bientot':'';if(s===0)stop();};
+const stop=()=>{clearInterval(id);end=0;};
+go.addEventListener('click',e=>{e.stopPropagation();if(end){left=end-Date.now();stop();}else if(left>0){end=Date.now()+left;id=setInterval(draw,250);}draw();});
+document.getElementById('tm-rz').addEventListener('click',e=>{e.stopPropagation();stop();left=D;draw();go.textContent='⏱ 10:00';});})();</script>
+</body></html>
